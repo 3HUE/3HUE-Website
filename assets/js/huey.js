@@ -1,5 +1,5 @@
 /* Huey: 3HUE's site assistant. A floating launcher on every page opens a small chat panel that talks to /api/huey
-   (a Cloudflare Pages Function in front of the Anthropic API) and offers the next step: book a call, start free, see pricing.
+   (a Cloudflare Pages Function in front of the Anthropic API) and offers the next step: book a 15-minute call, request a free workspace, see pricing.
    The transcript lives in sessionStorage for this tab only; nothing is stored by 3HUE. Off 3hue.net (previews, prototypes)
    the panel shows the quick links instead of calling the API. */
 (() => {
@@ -8,7 +8,7 @@
   const L = { calendly: root.dataset.calendly || 'https://calendly.com/aramirez-vcio/15min', contact: root.dataset.contact || '/contact', pricing: root.dataset.pricing || '/pricing', free: root.dataset.free || '/contact?plan=free', snapshot: root.dataset.snapshot || '/services/snapshot', build: root.dataset.build || '/pricing/build' };
   const LIVE = /^https:\/\/([a-z0-9-]+\.)?(3hue\.net|3hue-website\.pages\.dev)$/i.test(location.origin) || /\.3hue-website\.pages\.dev$/i.test(location.hostname) || location.hostname === 'localhost'; // localhost: wrangler pages dev or the test harness serve the functions
   const KEY = '3hue-huey', MAX = 1200;
-  const QUICK = [{ label: 'Book a 15-min call', href: L.calendly }, { label: 'Build my pricing', href: L.build }, { label: 'Start free', href: L.free }];
+  const QUICK = [{ label: 'Book a 15-min call', href: L.calendly }, { label: 'Build my pricing', href: L.build }, { label: 'Request a free workspace', href: L.free }];
   const PROMPTS = ['Which lane fits me?', 'What does the Snapshot include?', 'How is Client Vision priced?', 'What does Managed by 3HUE cost?', 'I need SOC 2 by next quarter'];
   const WELCOME = 'Hi, I’m Huey, 3HUE’s assistant. Ask me what 3HUE does, what the Snapshot includes, how Client Vision is priced, or which lane fits you.';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -38,7 +38,7 @@
       <input type="text" name="company_website" class="huey-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="huey-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </form>
-    <p class="huey-fine">Huey answers from what is published on 3hue.net and can be wrong; for anything specific to your situation, <a href="${esc(L.calendly)}">book a call</a>. Please don’t enter sensitive data.</p>`;
+    <p class="huey-fine">Huey answers from what is published on 3hue.net and can be wrong; for anything specific to your situation, <a href="${esc(L.calendly)}">book a 15-minute call</a>. Please don’t enter sensitive data.</p>`;
   document.body.append(launch, panel);
   const log = panel.querySelector('.huey-log'), form = panel.querySelector('.huey-form'), input = panel.querySelector('#hueyInput'), sendBtn = panel.querySelector('.huey-send');
 
