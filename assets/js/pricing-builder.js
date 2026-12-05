@@ -2,8 +2,8 @@
    engine as the server, so what the visitor sees while answering is what lands on their page. The last step verifies a work
    email with a 6-digit code (/api/quote/start, /api/quote/verify) and redirects to /pricing/for/<id>. Off 3hue.net the page
    previews the result locally instead. */
-import { buildQuote, summarize, money, CATALOG } from './pricing-engine.js?v=a788ce39';
-import { quoteHTML } from './quote-page.js?v=65ba7d5e';
+import { buildQuote, summarize, money, CATALOG } from './pricing-engine.js?v=5128321e';
+import { quoteHTML } from './quote-page.js?v=a8ca5b7b';
 
 const root = document.getElementById('builder');
 const L = { calendly: root.dataset.calendly, contact: root.dataset.contact, pricing: root.dataset.pricing, free: root.dataset.free, snapshot: root.dataset.snapshot, build: location.pathname };
@@ -71,7 +71,6 @@ const STEPS = [
     { v: 'ir', t: 'Incident response', d: 'Plan, playbooks and a tabletop exercise.', i: 'siren' },
     { v: 'vendors', t: 'Vendor compliance', d: 'Third-party risk, by vendor tier.', i: 'vendors', count: { id: 'vendors', label: 'Vendors to cover', min: 1, max: 50, def: 5 } },
     { v: 'engineering', t: 'Engineering remediation', d: 'Hands on keyboards to close findings.', i: 'wrench' },
-    { v: 'foundation', t: 'A fast-start build', d: 'Thirty days and forty engineering hours to stand it up.', i: 'rocket' },
     { v: 'board', t: 'Board-ready reporting', d: 'Risk register and quarterly pack, run for you.', i: 'report' } ] },
   { id: 'gate', rail: 'Your page', title: 'Your pricing page is ready.', lede: 'Tell us who it is for. We send a six-digit code to your work email, you enter it, and the page opens.', type: 'gate' },
 ];
