@@ -43,9 +43,12 @@ export function buildQuote(a = {}) {
   if (a.accounts === '10+') assumptions.push('More than 10 cloud accounts or 10,000 resources: the allowance above Capacity+ is scoped on the call.');
   if (a.ai === 'planning') assumptions.push('AI Signals ($299 a month) can be switched on when the first AI system reaches production.');
 
-  // 3. the Snapshot: the first ten days for anyone not yet decided, anyone who wants help getting there, and every AI-driven program
-  const wantsSnapshot = lane === 'snapshot' || a.operator === 'self_help' || a.driver === 'ai' || (lane === 'managed' && a.timeline !== '90');
-  if (wantsSnapshot) { const s = C.snapshot; lines.push({ sku: 'snapshot', group: 'Start', name: s.name, detail: s.line, cadence: 'one time', monthly: 0, annual: 0, oneTime: s.fee, pub: true, note: lane === 'managed' ? s.credit : undefined }); }
+  // 3. the Snapshot: in the totals when the answers ask for it (not decided yet, or help getting there); on every Managed quote and on
+  //    an AI-driven self-run quote it is an optional line, outside the totals, listed last
+  const wantsSnapshot = lane === 'snapshot' || a.operator === 'self_help';
+  const offersSnapshot = !wantsSnapshot && (lane === 'managed' || a.driver === 'ai');
+  const snapshotLine = (optional) => { const s = C.snapshot; lines.push({ sku: 'snapshot', group: optional ? 'Optional' : 'Start', name: s.name, detail: s.line, cadence: 'one time', monthly: 0, annual: 0, oneTime: s.fee, pub: true, note: lane === 'managed' ? s.credit : undefined, ...(optional ? { optional: true } : {}) }); };
+  if (wantsSnapshot) snapshotLine(false);
 
   // 4. Managed by 3HUE: the seat (or the bundle) and the programs the answers call for
   if (lane === 'managed') {
@@ -64,20 +67,21 @@ export function buildQuote(a = {}) {
     if (extras.includes('engineering')) { const s = C.managed.programs.sea; lines.push({ sku: 'sea', group: 'Managed programs', name: s.name, detail: s.line, cadence: `${money(s.hourly)} an hour, scoped`, monthly: 0, annual: 0, oneTime: 0, pub: false, scoped: true }); }
     assumptions.push('Managed programs run inside the Client Vision plan above; nothing is billed twice.');
     if (seat.from) assumptions.push('The seat is a starting price; the operating plan sets the cadence and the final figure.');
-    next.push('Book the vCISO strategy call with this page attached; the operating plan and runbooks are drafted from your answers.', 'The first ten days run the Snapshot in your own tenant; its fee is credited to year one.', 'Programs start by runbook once the plan is signed.');
+    next.push('Book the vCISO strategy call with this page attached; the operating plan and runbooks are drafted from your answers.', 'The Snapshot is optional; if you want it, it runs in your own tenant in ten business days.', 'Programs start by runbook once the plan is signed.');
   } else {
     if (extras.includes('ir')) { const p = C.fixed.ir_playbook, t = C.fixed.ttx; lines.push({ sku: 'ir_playbook', group: 'Fixed-fee services', name: p.name, detail: p.line, cadence: 'one time', monthly: 0, annual: 0, oneTime: p.oneTime, pub: false }); lines.push({ sku: 'ttx', group: 'Fixed-fee services', name: t.name, detail: t.line, cadence: 'one time', monthly: 0, annual: 0, oneTime: t.oneTime, pub: false }); }
     if (extras.includes('vendors') && (a.vendors || 0) > 0) { const v = C.managed.programs.vcp, n = Math.min(50, Math.max(1, +a.vendors || 1)); lines.push({ sku: 'vcp', group: 'Optional managed program', name: v.name, detail: v.line, cadence: `${n} vendor${n > 1 ? 's' : ''} at standard tier, per year`, monthly: Math.round(v.perVendorYear * n / 12), annual: v.perVendorYear * n, oneTime: 0, pub: false, qty: n, optional: true }); }
     if (extras.includes('engineering')) { const s = C.managed.programs.sea; lines.push({ sku: 'sea', group: 'Optional', name: s.name, detail: s.line, cadence: `${money(s.hourly)} an hour, scoped`, monthly: 0, annual: 0, oneTime: 0, pub: false, scoped: true, optional: true }); }
     if (lane === 'snapshot') next.push('Book the Snapshot; ten business days later you have the read, the plan and your own tenant.', 'Pick the lane from the plan: keep running it in Client Vision, or hand it to 3HUE.');
-    else next.push('Start free and connect the first cloud account; the first scan takes minutes.', plan === 'free' ? 'Turn on Assurance when you are ready to run a program.' : `Order ${P.name}; the plan is live within one business day.`, wantsSnapshot ? 'Book the Snapshot to set the 90-day plan with 3HUE.' : 'Book a 15-minute call if you want a second pair of eyes on scope.');
+    else next.push('Start free and connect the first cloud account; the first scan takes minutes.', plan === 'free' ? 'Turn on Assurance when you are ready to run a program.' : `Order ${P.name}; the plan is live within one business day.`, wantsSnapshot ? 'Book the Snapshot to set the 90-day plan with 3HUE.' : offersSnapshot ? 'Optionally, book the Snapshot to set the 90-day plan with 3HUE.' : 'Book a 15-minute call if you want a second pair of eyes on scope.');
   }
+  if (offersSnapshot) snapshotLine(true);
   if (a.timeline === '90') assumptions.push('A 90-day target: the first scan, the gap register and the plan land in the first two weeks.');
   assumptions.push(`Prices are ${C.version} prices and hold for ${C.validityDays} days from the date on this page.`);
 
   const totals = lines.reduce((t, l) => ({ monthly: t.monthly + (l.optional ? 0 : l.monthly), annual: t.annual + (l.optional ? 0 : l.annual), oneTime: t.oneTime + (l.optional ? 0 : l.oneTime) }), { monthly: 0, annual: 0, oneTime: 0 });
   const credit = lane === 'managed' && wantsSnapshot ? C.snapshot.fee : 0;
-  const laneName = lane === 'managed' ? 'Managed by 3HUE' : lane === 'snapshot' ? 'Snapshot first' : 'Run it yourself';
+  const laneName = lane === 'managed' ? 'Managed by 3HUE' : lane === 'snapshot' ? 'Not decided yet' : 'Run it yourself';
   const headline = lane === 'managed' ? 'The CISO seat, filled, with the programs your answers call for.' : lane === 'snapshot' ? 'Start with the Snapshot. Decide the lane with the plan in hand.' : `Run it yourself on ${P.name}.`;
   return { lane, laneName, headline, plan, lines, totals, credit, assumptions, next, frameworks: fw.map((f) => FRAMEWORKS[f]), gatedCount: lines.filter((l) => !l.pub).length };
 }
