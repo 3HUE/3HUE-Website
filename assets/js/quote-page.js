@@ -1,6 +1,6 @@
 /* The personal pricing page, as HTML. Used by the Pages Function that serves /pricing/for/<id> and by the builder's
    preview off 3hue.net. Pure function: (quote, meta, links) → the <main> markup; the site shell wraps it. */
-import { CATALOG, LABELS, FRAMEWORKS, money } from './pricing-engine.js?v=a788ce39';
+import { CATALOG, LABELS, FRAMEWORKS, money } from './pricing-engine.js?v=5128321e';
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtDate = (iso) => { try { return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return ''; } };

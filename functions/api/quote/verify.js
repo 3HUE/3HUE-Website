@@ -6,7 +6,7 @@ import { buildQuote, money, CATALOG } from '../../pricing/_engine.js';
 const SITE = 'https://3hue.net';
 const KEYS = { driver: ['customer', 'audit', 'board', 'ai', 'incident', 'ahead'], accounts: ['1-3', '4-10', '10+'], entities: ['1', '2-5', '6+'], ai: ['yes', 'planning', 'no'],
   sector: ['financial', 'health', 'defense', 'saas', 'public', 'other'], operator: ['self', 'self_help', 'managed', 'unsure'], timeline: ['90', 'quarter', '6m', '12m', 'none'] };
-const LISTS = { frameworks: ['soc2', 'hipaa', 'cmmc', 'iso27001', 'iso27701', 'pci', 'euai', 'nist', 'none'], clouds: ['aws', 'azure', 'gcp', 'm365', 'other'], extras: ['ir', 'vendors', 'engineering', 'foundation', 'board'] };
+const LISTS = { frameworks: ['soc2', 'hipaa', 'cmmc', 'iso27001', 'iso27701', 'pci', 'euai', 'nist', 'none'], clouds: ['aws', 'azure', 'gcp', 'm365', 'other'], extras: ['ir', 'vendors', 'engineering', 'board'] };
 function sanitize(a) {
   const out = {}; if (!a || typeof a !== 'object') return out;
   for (const k in KEYS) if (KEYS[k].includes(a[k])) out[k] = a[k];
