@@ -1,5 +1,5 @@
-/* POST /api/huey — Huey, 3HUE's site assistant. Answers from the published site only (functions/api/_kb.js, generated at build
-   time) and steers every conversation toward one of three outcomes: a booked call, a free Client Vision workspace, or checkout/pricing.
+/* POST /api/huey — Huey, 3HUE's site assistant. Answers from the published site only (functions/api/_kb.js, a hand-maintained
+   summary of the pages) and steers every conversation toward one of three outcomes: a booked call, a free Client Vision workspace, or checkout/pricing.
    Env (Cloudflare Pages → Settings → Variables and Secrets):
    - ANTHROPIC_API_KEY  (Secret) the Anthropic API key; without it the endpoint answers 503 and the widget shows the fallback
    - HUEY_MODEL         optional model id; defaults to MODEL_DEFAULT below

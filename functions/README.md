@@ -11,8 +11,20 @@
 | `GET /pricing/quotes?key=` | the private list of live pricing pages; `key` must equal `QUOTES_ADMIN_KEY` |
 | `GET /pricing/rate-card` | the full rate card, only with the verified cookie; everyone else is sent to the builder |
 
-All of them validate input, drop honeypot hits and rate-limit per IP. The generated modules `_engine.js`, `_quote_page.js` and `_shell.js`
-are written by the build from `data/catalog.json` (every price on the site) and the page templates; edit the catalog, not the modules.
+All of them validate input, drop honeypot hits and rate-limit per IP.
+
+## Maintained by hand
+
+Since 2026-12-05 every module here is maintained by hand; no build step writes any of them. Four have counterparts that must change with them:
+
+| Module | Must match |
+| --- | --- |
+| `pricing/_engine.js` | `assets/js/pricing-engine.js`, byte for byte. Its `CATALOG` holds every price on the site |
+| `pricing/_quote_page.js` | `assets/js/quote-page.js`, except for the one import line |
+| `pricing/_shell.js` | the head, header and footer of the pages that load `/assets/css/site.css` |
+| `api/_kb.js` | the published pages, prices and contact details it restates for Huey |
+
+The full list, with checks, is in [`scripts/MAINTENANCE.md`](../scripts/MAINTENANCE.md).
 
 ## Settings in the Cloudflare Pages project
 

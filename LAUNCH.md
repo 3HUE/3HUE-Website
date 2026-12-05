@@ -56,7 +56,12 @@ Then, so the old host stops serving: GitHub repo → Settings → Pages → Sour
 
 - Google Search Console: submit `https://3hue.net/sitemap.xml` (regenerated at launch; 47 URLs).
 - The three plan buttons on Pricing open the contact form pre-selected (`/contact.html?plan=…`). When the Stripe Payment
-  Links exist, rebuild with `--checkout_free`, `--checkout_assurance`, `--checkout_multi` (or edit the three hrefs) and push.
-- The Calendly link is one token (`CALENDLY`) in the build; the founder headshot replaces the monogram on `about.html`.
+  Links exist, edit the plan links in `pricing.html` (`/contact?plan=free`, `=assurance`, `=multi`) and push.
+- The Calendly link is written out in full in every file that uses it: the pages, `assets/js/huey.js` and several functions,
+  including `functions/api/_kb.js`. Find them all with `git grep -l calendly.com` and change them together. The founder headshot
+  replaces the monogram on `about.html`.
+
+_Note added 2026-12-05: this launch guide first referred to build flags and tokens of the generator that produced the redesign.
+That generator is not in this repository and is no longer used; the checked-in files are the source. See `scripts/MAINTENANCE.md`._
 - `assets/vids/*.mp4` (the original brand films) are git-ignored from this commit; the web encodes in `assets/vids/web/` are what
   the site plays.
