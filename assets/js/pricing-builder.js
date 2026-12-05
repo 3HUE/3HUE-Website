@@ -2,8 +2,8 @@
    engine as the server, so what the visitor sees while answering is what lands on their page. The last step verifies a work
    email with a 6-digit code (/api/quote/start, /api/quote/verify) and redirects to /pricing/for/<id>. Off 3hue.net the page
    previews the result locally instead. */
-import { buildQuote, summarize, money, CATALOG } from './pricing-engine.js?v=5128321e';
-import { quoteHTML } from './quote-page.js?v=a8ca5b7b';
+import { buildQuote, summarize, money, CATALOG } from './pricing-engine.js?v=917b2bff';
+import { quoteHTML } from './quote-page.js?v=aa8ff747';
 
 const root = document.getElementById('builder');
 const L = { calendly: root.dataset.calendly, contact: root.dataset.contact, pricing: root.dataset.pricing, free: root.dataset.free, snapshot: root.dataset.snapshot, build: location.pathname };
@@ -170,7 +170,7 @@ function paintSummary() {
   const s = summarize(buildQuote(answers));
   $('#sumLane').textContent = answers.operator ? s.laneName : (answers.driver ? 'Lane decided at step 4' : 'Answer the first question');
   const q = buildQuote(answers); const lines = $('#sumLines');
-  lines.innerHTML = q.lines.length ? q.lines.map((l) => `<li class="${l.pub ? '' : 'gated'}"><span>${esc(l.name)}</span><b class="num">${l.pub ? (l.oneTime ? money(l.oneTime) : l.monthly ? money(l.monthly) + '/mo' : 'Free') : '<i>on your page</i>'}</b></li>`).join('') : '<li class="muted">Nothing chosen yet.</li>';
+  lines.innerHTML = q.lines.length ? q.lines.map((l) => `<li class="${l.pub ? '' : 'gated'}"><span>${esc(l.name)}${l.optional ? ' <em>optional</em>' : ''}</span><b class="num">${l.pub ? (l.oneTime ? money(l.oneTime) : l.monthly ? money(l.monthly) + '/mo' : 'Free') : '<i>on your page</i>'}</b></li>`).join('') : '<li class="muted">Nothing chosen yet.</li>';
   $('#sumMonthly').textContent = money(s.pubMonthly); $('#sumOnce').textContent = money(s.pubOnce);
   const g = $('#sumGated'); g.hidden = !s.gatedCount; g.querySelector('span').textContent = `${s.gatedCount} Managed by 3HUE line${s.gatedCount > 1 ? 's' : ''} priced on your page`;
 }
