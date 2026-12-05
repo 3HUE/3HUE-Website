@@ -1,6 +1,6 @@
 /* The personal pricing page, as HTML. Used by the Pages Function that serves /pricing/for/<id> and by the builder's
    preview off 3hue.net. Pure function: (quote, meta, links) → the <main> markup; the site shell wraps it. */
-import { CATALOG, LABELS, FRAMEWORKS, money } from './pricing-engine.js?v=ec8652f5';
+import { CATALOG, LABELS, FRAMEWORKS, money } from './pricing-engine.js?v=1aebc23f';
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtDate = (iso) => { try { return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return ''; } };
@@ -42,7 +42,7 @@ export function quoteHTML(q, meta, links) {
 <main class="qp">
 <section class="hero qp-hero" aria-labelledby="qpTitle">
   <div class="wrap">
-    <p class="label">Your pricing &middot; prepared ${esc(fmtDate(meta.createdAt))} &middot; valid until ${esc(fmtDate(meta.expiresAt))}</p>
+    <p class="label">Your pricing &middot; prepared ${esc(fmtDate(meta.createdAt))} &middot; available until ${esc(fmtDate(meta.expiresAt))}</p>
     <h1 id="qpTitle">${company}, <span class="grad">priced.</span></h1>
     <p class="lede">${esc(q.headline)} ${q.frameworks.length ? 'Built for ' + esc(q.frameworks.join(', ')) + '.' : ''} Every number is a ${esc(CATALOG.version)} price; the figures are the same ones every client sees.</p>
     <div class="qp-totals">
@@ -59,7 +59,7 @@ export function quoteHTML(q, meta, links) {
     <div>
       <div class="section-head"><p class="label">${esc(q.laneName)}</p><h2 id="linesTitle">What is in it, line by line.</h2></div>
       ${groups.map((g) => `<div class="qp-group"><h3>${esc(g.name)}</h3>${g.lines.map(row).join('')}</div>`).join('')}
-      <p class="qp-fine">Optional lines are not in the totals. Managed programs run inside the Client Vision plan; nothing is billed twice.</p>
+      <p class="qp-fine">Optional lines are not in the totals.</p>
     </div>
     <aside class="qp-side">
       <div class="qp-card">
