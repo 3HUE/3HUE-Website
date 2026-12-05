@@ -34,10 +34,10 @@ export function quoteHTML(q, meta, links) {
   const company = meta.company ? esc(meta.company) : 'Your program';
   const chips = answerChips(meta.answers || {});
   const btns = q.lane === 'managed'
-    ? `<a class="btn btn-primary" href="${esc(links.calendly)}">Book the vCISO strategy call</a><a class="btn btn-ghost" href="${esc(links.contact)}?quote=${esc(meta.id)}">Ask for the operating plan</a>`
+    ? `<a class="btn btn-primary" href="${esc(links.calendly)}">Book a 15-min call about the vCISO seat</a><a class="btn btn-ghost" href="${esc(links.contact)}?quote=${esc(meta.id)}">Ask for the operating plan</a>`
     : q.lane === 'snapshot'
-    ? `<a class="btn btn-primary" href="${esc(links.calendly)}">Book the Snapshot</a><a class="btn btn-ghost" href="${esc(links.free)}&quote=${esc(meta.id)}">Start Client Vision free</a>`
-    : `<a class="btn btn-primary" href="${esc(links.free)}&quote=${esc(meta.id)}">${q.plan === 'free' ? 'Start free' : 'Order ' + esc(CATALOG.plans[q.plan].name)}</a><a class="btn btn-ghost" href="${esc(links.calendly)}">Book a 15-min call</a>`;
+    ? `<a class="btn btn-primary" href="${esc(links.calendly)}">Book a 15-min call about the Snapshot</a><a class="btn btn-ghost" href="${esc(links.free)}&quote=${esc(meta.id)}">Request a free workspace</a>`
+    : `<a class="btn btn-primary" href="${esc(links.free)}&quote=${esc(meta.id)}">${q.plan === 'free' ? 'Request a free workspace' : 'Request ' + esc(CATALOG.plans[q.plan].name)}</a><a class="btn btn-ghost" href="${esc(links.calendly)}">Book a 15-min call</a>`;
   return `
 <main class="qp">
 <section class="hero qp-hero" aria-labelledby="qpTitle">

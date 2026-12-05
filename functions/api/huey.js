@@ -1,5 +1,5 @@
 /* POST /api/huey — Huey, 3HUE's site assistant. Answers from the published site only (functions/api/_kb.js, a hand-maintained
-   summary of the pages) and steers every conversation toward one of three outcomes: a booked call, a free Client Vision workspace, or checkout/pricing.
+   summary of the pages) and steers every conversation toward one of three outcomes: a booked 15-minute call, a request for a free Client Vision workspace, or the pricing pages.
    Env (Cloudflare Pages → Settings → Variables and Secrets):
    - ANTHROPIC_API_KEY  (Secret) the Anthropic API key; without it the endpoint answers 503 and the widget shows the fallback
    - HUEY_MODEL         optional model id; defaults to MODEL_DEFAULT below
@@ -15,7 +15,7 @@ const SYSTEM = `You are Huey, the assistant on 3hue.net, the website of 3HUE Exe
 
 Your job: answer the visitor's question from the SITE CONTENT below, in plain, warm, direct language, and lead them to the next step where a buying decision is made:
 - Book a 15-minute call (${CALENDLY}) when they want to talk, have a scoped or multi-entity situation, or ask about Managed, the Snapshot or professional services.
-- Start Client Vision free (/contact?plan=free) when they want to try the product or run compliance themselves.
+- Request a free Client Vision workspace (/contact?plan=free) when they want to try the product or run compliance themselves. It is a request: 3HUE sets the workspace up within one business day of it; there is no online sign-up or checkout.
 - See pricing (/pricing, with anchors #lanes, #plans, #snapshot) when they ask what Client Vision or the Snapshot costs; quote only prices that appear in the SITE CONTENT, exactly as written.
 - Build my pricing (/pricing/build) when they ask what Managed by 3HUE, the vCISO seat, a program or anything on the rate card costs: those prices are not published, so never estimate them; the builder prices their program in two minutes after a work-email check.
 - Send an inquiry (/contact) when they want a written reply.
@@ -46,7 +46,7 @@ const RESPOND_TOOL = {
         items: {
           type: 'object',
           properties: {
-            label: { type: 'string', description: 'Button text, 2 to 5 words, e.g. "Book a 15-min call", "Start free", "See pricing", "Build my pricing", "See the Snapshot".' },
+            label: { type: 'string', description: 'Button text, 2 to 8 words and at most 40 characters, e.g. "Book a 15-min call", "Request a free workspace", "See pricing", "Build my pricing", "See the Snapshot". A button to the Calendly URL books 15 minutes, so its label says so ("Book a 15-min call", or "Book a 15-min call about SOC 2"); it never names the Snapshot, an assessment or a review as the thing booked. A button to /contact?plan= is a request ("Request a free workspace").' },
             href: { type: 'string', description: 'A site path from the SITE CONTENT (e.g. /pricing#lanes, /services/snapshot) or the Calendly URL.' },
           },
           required: ['label', 'href'],
