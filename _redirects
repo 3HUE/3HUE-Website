@@ -1,4 +1,5 @@
 # Retired URLs from the 2026 redesign -> their replacements (Cloudflare Pages)
+# Order matters: the top-most matching rule is applied, so every exact rule sits above the wildcards at the end of this file.
 /ai-advisory/ai-snapshot.html /services/snapshot 301
 /ai-advisory/ai-consulting.html /services/ai-governance 301
 /ai-advisory/ai-governance.html /services/ai-governance 301
@@ -9,13 +10,10 @@
 /services/continuous-risk-management.html /pricing 301
 /services/itg-managed-services.html /pricing 301
 /services/risk-posture-assessment.html /services/snapshot 301
-/isg/pricing.html /pricing/rate-card 301
-/industries/* /customer-stories/ 301
-/offers/* /services/snapshot 301
-/ai-advisory/* /services/ai-governance 301
+/isg/pricing.html /pricing 301
 /services/index.html /pricing 301
 /services/cloudsignals-riskops.html /product/client-vision 301
-/services/cyber-incident-response-program.html /pricing/rate-card 301
+/services/cyber-incident-response-program.html /pricing 301
 /customer-stories/transit-technologies/ /customer-stories/transit-technologies 301
 /customer-stories/large-north-american-bank/ /customer-stories/large-north-american-bank 301
 /customer-stories/rolly-marine/ /customer-stories/rolly-marine 301
@@ -31,7 +29,13 @@
 /services/continuous-risk-management /pricing 301
 /services/itg-managed-services /pricing 301
 /services/risk-posture-assessment /services/snapshot 301
-/isg/pricing /pricing/rate-card 301
+/isg/pricing /pricing 301
 /services/index /pricing 301
+/services/ /pricing 301
+/services /pricing 301
 /services/cloudsignals-riskops /product/client-vision 301
-/services/cyber-incident-response-program /pricing/rate-card 301
+/services/cyber-incident-response-program /pricing 301
+# wildcards last, so they catch only what no exact rule above has claimed
+/industries/* /customer-stories/ 301
+/offers/* /services/snapshot 301
+/ai-advisory/* /services/ai-governance 301

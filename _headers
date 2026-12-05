@@ -15,3 +15,8 @@
   Cache-Control: public, max-age=604800
 /assets/docs/*
   Cache-Control: public, max-age=86400
+# keep the pages.dev host and its per-branch and per-deployment preview hosts out of search results
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
