@@ -94,7 +94,6 @@
               with referral, reseller/technology, and alliance tracks.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#signin" data-portal-login>Partner Portal Login</a>
               <a class="btn btn-ghost" href="/assets/docs/3HUE-Referral-Partner-Agreement.pdf">Referral Agreement (PDF)</a>
             </div>
             <div class="partner-hero-meta">
@@ -106,13 +105,13 @@
           <aside class="card-item portal-hero-card">
             <div class="label">Quick Actions</div>
             <ul class="list-styled">
-              <li>Apply for a Partner ID in the portal.</li>
-              <li>Submit referrals through the portal referral form.</li>
-              <li>Review monthly reporting and payout timing.</li>
+              <li>Apply for a Partner ID: the application goes to 3HUE by email for review.</li>
+              <li>Send referrals and deal registrations to partners@3hue.net.</li>
+              <li>Receive 3HUE's monthly report and commission payments per the agreement.</li>
             </ul>
             <div class="portal-cta-stack">
               <a data-partner-apply class="btn btn-ghost" href="#apply">Apply for Partner ID</a>
-              <a class="btn btn-ghost" href="#signin" data-portal-login>Submit a Referral</a>
+              <a class="btn btn-ghost" href="mailto:partners@3hue.net">Submit a Referral</a>
             </div>
           </aside>
         </div>
@@ -136,8 +135,8 @@
                 contract within three months.
               </li>
               <li>
-                Referrals are submitted through the partner portal referral form and confirmed in
-                writing if accepted.
+                Referrals are sent by email to partners@3hue.net and confirmed in writing if
+                accepted.
               </li>
               <li>3HUE retains sole discretion to accept or reject any referral.</li>
               <li>Partners apply for a unique Partner ID to track deals and payments.</li>
@@ -271,7 +270,7 @@
               <h3>Prospecting &amp; introductory services</h3>
               <p>
                 The program includes discovery-aligned services such as CISO Scan, introductory
-                advisory retainers, and secure engineering &amp; architecture retainers.
+                advisory retainers, and Security Engineering &amp; Architecture (SEA).
               </p>
             </article>
             <article class="card-item reveal">
@@ -284,7 +283,7 @@
             <article class="card-item reveal">
               <h3>Programs &amp; managed services</h3>
               <p>
-                Services include vCISO, ISP, RMP, VCP, CIRP, SCS, and the ISG managed security
+                Services include vCISO, ISP, RMP, VCP, CIRP, and the ISG managed security
                 operations service catalog.
               </p>
             </article>
@@ -300,15 +299,15 @@
             <article class="card-item reveal">
               <h3>1. Apply for a Partner ID</h3>
               <p>
-                Complete the application in the partner portal to receive a unique Partner ID for
-                tracking.
+                Complete the application questionnaire and send it to 3HUE by email. Once 3HUE
+                approves it, you receive a unique Partner ID for tracking.
               </p>
             </article>
             <article class="card-item reveal">
               <h3>2. Submit a referral</h3>
               <p>
-                Provide a written or phone introduction and submit the referral through the portal
-                form.
+                Provide a written or phone introduction and send the referral to
+                partners@3hue.net.
               </p>
             </article>
             <article class="card-item reveal">
@@ -327,12 +326,11 @@
           <div>
             <h2>Ready to activate your referral partnership?</h2>
             <p>
-              Start with the partner portal to request a Partner ID, submit a referral, or review
-              the agreement.
+              Request a Partner ID, send a referral to partners@3hue.net, or review the Referral
+              Agreement.
             </p>
           </div>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#signin" data-portal-login>Go to Partner Portal</a>
             <a data-partner-apply class="btn btn-ghost" href="#apply">Request a Partner ID</a>
             <a class="btn btn-ghost" href="/partner-portal/referral">Explore referral track</a>
           </div>
@@ -505,78 +503,6 @@
         </form>
       </div>
     </div>
-<div
-      class="portal-login-modal"
-      data-portal-login-modal
-      aria-hidden="true"
-      id="partner-portal-login">
-      <div class="portal-login-overlay" data-portal-login-close></div>
-      <div
-        class="portal-login-card"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="portal-login-title">
-        <button
-          class="portal-login-close"
-          type="button"
-          data-portal-login-close
-          aria-label="Close login">
-          &times;
-        </button>
-        <div class="portal-login-header">
-          <div class="label">Partner Portal</div>
-          <h2 id="portal-login-title">Sign in to your partner account</h2>
-          <p>Use your partner credentials or sign in with a supported provider.</p>
-        </div>
-        <form class="portal-login-form" data-portal-login-form>
-          <div class="form-grid">
-            <label>Username or email
-              <input type="email" name="loginEmail" autocomplete="username" required />
-            </label>
-            <label for="loginPassword">Password</label>
-            <div class="input-group">
-              <input
-                id="loginPassword"
-                type="password"
-                name="loginPassword"
-                autocomplete="current-password"
-                required
-              />
-              <button
-                class="input-toggle"
-                type="button"
-                data-password-toggle
-                aria-label="Show password">
-                Show
-              </button>
-            </div>
-            <div class="login-actions">
-              <label class="checkbox-inline">
-                <input type="checkbox" name="rememberMe" />
-                Remember me
-              </label>
-              <a href="/contact" class="login-link">Forgot password?</a>
-            </div>
-            <button class="btn btn-primary" type="submit">Sign in</button>
-            <div class="login-divider"><span>Or continue with</span></div>
-            <div class="login-providers">
-              <button class="btn btn-ghost" type="button" data-provider="google">
-                Continue with Google
-              </button>
-              <button class="btn btn-ghost" type="button" data-provider="microsoft">
-                Continue with Microsoft
-              </button>
-              <button class="btn btn-ghost" type="button" data-provider="okta">
-                Continue with Okta
-              </button>
-            </div>
-            <p class="form-note">
-              Login endpoints are wired by 3HUE. This dialog is UI-only until configured.
-            </p>
-          </div>
-        </form>
-      </div>
-    </div>
 </main>
 
 <div class="page-fine"><div class="wrap">Partner terms are governed by the executed Referral Partner Agreement. Questions: <a href="mailto:partners@3hue.net">partners@3hue.net</a>.</div></div>
@@ -631,7 +557,7 @@
 <script src="/assets/js/site.js?v=d759993c"></script>
 <script src="/assets/js/huey.js?v=6862e1de" defer></script>
 
-<script src="/assets/js/portal.js?v=bc2ac360"></script>
+<script src="/assets/js/portal.js?v=765682b4"></script>
 <!-- HubSpot --><script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/2999425.js"></script>
 </body>
 </html>
