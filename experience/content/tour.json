@@ -534,7 +534,7 @@
     },
     {
      "id": "isp-3",
-     "text": "Like every managed program, it's an annual subscription in one of two packages: Retainer, priced on included consulting hours, or Deliverables, priced on defined deliverables. The list prices are on the Pricing page.",
+     "text": "Like the other governance programs, it's an annual subscription in one of two packages: Retainer, priced on included consulting hours, or Deliverables, priced on defined deliverables. The list prices are on the Pricing page.",
      "show": {
       "type": "stats",
       "items": [
@@ -863,7 +863,7 @@
     },
     {
      "id": "rmp-3",
-     "text": "It supports ISO 31000, NIST RMF, NIST CSF, and COSO ERM, and like every managed program, it's an annual subscription, in the Retainer or the Deliverables package.",
+     "text": "It supports ISO 31000, NIST RMF, NIST CSF, and COSO ERM, and like the other governance programs, it's an annual subscription, in the Retainer or the Deliverables package.",
      "show": {
       "type": "stats",
       "items": [
@@ -973,13 +973,13 @@
     },
     {
      "id": "vcp-3",
-     "text": "It follows the size of your vendor estate: monitoring is per vendor, tiered by criticality, and the program is an annual subscription, in the Retainer or the Deliverables package.",
+     "text": "It follows the size of your vendor estate. It's an annual subscription in two packages: the Retainer comes per vendor, tiered by criticality, and Deliverables comes in blocks of up to five vendors. Volume beyond the list prices is scoped on a call.",
      "show": {
       "type": "stats",
       "items": [
        {
-        "n": "Per vendor",
-        "l": "tiered by criticality"
+        "n": "Sized",
+        "l": "by the vendors covered"
        },
        {
         "n": "2 packages",
@@ -1493,13 +1493,14 @@
     },
     {
      "id": "engage-4",
-     "text": "Pricing follows the same shape. Leadership: the vCISO seat, the Regulated and multi-entity vCISO bundle, or CISO Support. The managed programs, each in the Retainer or the Deliverables package. And Managed Detection & Response. The Client Vision workspace is included in Managed by 3HUE, and the list prices are published on the Pricing page.",
+     "text": "Pricing follows the same shape. Leadership: the vCISO seat, the Regulated and multi-entity vCISO bundle, or CISO Support. The four governance programs, each an annual subscription in the Retainer or the Deliverables package, and Security Engineering & Architecture, billed by the hour and scoped on a call. And Managed Detection & Response. The Client Vision workspace is included in Managed by 3HUE, and the list prices are published on the Pricing page.",
      "show": {
       "type": "chips",
       "title": "Pricing follows the same shape",
       "items": [
        "Leadership · vCISO seat, the bundle, or CISO Support",
-       "Programs · each Retainer or Deliverables",
+       "Governance programs · each Retainer or Deliverables",
+       "Security Engineering & Architecture · by the hour, scoped on a call",
        "Managed Detection & Response",
        "Client Vision workspace included in Managed by 3HUE"
       ]
@@ -1666,7 +1667,7 @@
     },
     {
      "id": "start-partial-2",
-     "text": "From there, you decide which managed programs to switch on, and in which package: Retainer or Deliverables.",
+     "text": "From there, you decide which managed programs to switch on: each governance program in the Retainer or the Deliverables package, and Security Engineering & Architecture by the hour, scoped on a call.",
      "show": null,
      "who": null,
      "plain": null

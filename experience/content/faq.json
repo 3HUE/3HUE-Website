@@ -64,7 +64,7 @@
  },
  {
   "q": "How does pricing work?",
-  "a": "3HUE publishes its list prices on the Pricing page and the rate card. They're list prices, subject to change, and your price is fixed in the signed order form or statement of work. Managed by 3HUE has three parts: leadership, which is the vCISO seat, the Regulated and multi-entity vCISO bundle, or CISO Support; the managed programs, each an annual subscription in the Retainer or Deliverables package; and Managed Detection & Response. The Client Vision workspace is included. Some work is scoped on a call instead: the AI Governance & Readiness build, the readiness programs, Staff Augmentation, IT Project Management, the on-request add-ons, and Vendor Compliance Program volume pricing. Client Success can walk you through it \u2014 855-374-7129 or info.3hue.net/start-now.",
+  "a": "3HUE publishes its list prices on the Pricing page and the rate card. They're list prices, subject to change, and your price is fixed in the signed order form or statement of work. Managed by 3HUE has three parts: leadership, which is the vCISO seat, the Regulated and multi-entity vCISO bundle, or CISO Support; the managed programs, where the four governance programs are each an annual subscription in the Retainer or Deliverables package, and Security Engineering & Architecture is billed by the hour and scoped on a call; and Managed Detection & Response. The Client Vision workspace is included. Some work is scoped on a call instead: the AI Governance & Readiness build, the readiness programs, Staff Augmentation, IT Project Management, the on-request add-ons, and Vendor Compliance Program volume pricing. Client Success can walk you through it \u2014 855-374-7129 or info.3hue.net/start-now.",
   "k": [
    "price",
    "pricing",
@@ -82,7 +82,7 @@
  },
  {
   "q": "How long does it take to get a program in place?",
-  "a": "3HUE is built for speed: organizations modernize risk and compliance in as fast as 90 days, and a mature SOC 2, PCI-DSS, or CMMC-compliant program can be implemented in under 6 months. The managed programs are annual subscriptions, each run by its own runbook.",
+  "a": "3HUE is built for speed: organizations modernize risk and compliance in as fast as 90 days, and a mature SOC 2, PCI-DSS, or CMMC-compliant program can be implemented in under 6 months. The four governance programs are annual subscriptions, each run by its own runbook, and Security Engineering & Architecture is billed by the hour and scoped on a call.",
   "k": [
    "long",
    "time",
@@ -157,7 +157,7 @@
  },
  {
   "q": "How do you manage vendor and third-party risk?",
-  "a": "The Vendor Compliance Program aligns vendor practices with your risk tolerance, contractual controls, and regulatory expectations; maintains audit-ready vendor assurance documentation; and proactively validates the attack surface of high-risk vendors. Monitoring is per vendor, tiered by criticality. It's an annual subscription in the Retainer or Deliverables package, and volume pricing is scoped on a call.",
+  "a": "The Vendor Compliance Program aligns vendor practices with your risk tolerance, contractual controls, and regulatory expectations; maintains audit-ready vendor assurance documentation; and proactively validates the attack surface of high-risk vendors. It's an annual subscription in two packages: the Retainer comes per vendor, tiered by criticality, and Deliverables comes in blocks of up to 5 vendors. Volume pricing beyond the list prices is scoped on a call.",
   "k": [
    "vendor",
    "third",
