@@ -202,8 +202,8 @@ scene('exec-board', 'For the Board', R + 'boardroom.jpg', [
 
 # ---------------------------------------------------------------- 8. How we engage
 scene('engage', 'How 3HUE engages', R + 'plan.jpg', [
-    ("So how does an engagement actually run? Three steps. Step one, govern and plan: each program is scoped in a client operating plan with its own runbook, performance reporting is defined, and a shared responsibility matrix is agreed so nothing falls between the cracks.",
-     chips('Step 1 · Govern & plan', ['Client operating plan', 'A runbook for each program', 'Performance reporting', 'Shared responsibility matrix'])),
+    ("So how does an engagement actually run? Three steps. Step one, govern and plan: each of the four governance programs is scoped in a client operating plan with its own runbook, performance reporting is defined, and a shared responsibility matrix is agreed so nothing falls between the cracks.",
+     chips('Step 1 · Govern & plan', ['Client operating plan', 'A runbook for each governance program', 'Performance reporting', 'Shared responsibility matrix'])),
     ("Step two, GRC operations: deploy the GRC system on your M365 tenant or your enterprise platform, define the control baseline, and operationalize the managed programs — secure share, request workflows, client portal, risk register, vendor profiles, action plans, and BI.",
      chips('Step 2 · Deploy GRC operations', ['GRC system on M365 or your platform', 'Control baseline tailored to your risk', 'Client portal, risk register, vendor profiles', 'Continuous change detection'])),
     ("Step three, security operations: Managed Detection & Response — twenty-four-seven monitoring, advanced threat detection, and continuous incident response across endpoints and cloud workloads — with continuous oversight by the vCISO seat and the GRC team, so incident response never creates a compliance problem.",

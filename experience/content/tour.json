@@ -1445,13 +1445,13 @@
    "lines": [
     {
      "id": "engage-1",
-     "text": "So how does an engagement actually run? Three steps. Step one, govern and plan: each program is scoped in a client operating plan with its own runbook, performance reporting is defined, and a shared responsibility matrix is agreed so nothing falls between the cracks.",
+     "text": "So how does an engagement actually run? Three steps. Step one, govern and plan: each of the four governance programs is scoped in a client operating plan with its own runbook, performance reporting is defined, and a shared responsibility matrix is agreed so nothing falls between the cracks.",
      "show": {
       "type": "chips",
       "title": "Step 1 · Govern & plan",
       "items": [
        "Client operating plan",
-       "A runbook for each program",
+       "A runbook for each governance program",
        "Performance reporting",
        "Shared responsibility matrix"
       ]
