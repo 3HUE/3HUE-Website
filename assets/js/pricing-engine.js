@@ -86,7 +86,7 @@ export function buildQuote(a = {}) {
     if (extras.includes('engineering')) { const s = C.managed.programs.sea; lines.push({ sku: 'sea', group: 'Managed programs', name: s.name, detail: s.line, cadence: `${money(s.hourly)} an hour, scoped`, monthly: 0, annual: 0, oneTime: 0, pub: false, scoped: true }); }
     assumptions.push('The Client Vision workspace is included in Managed by 3HUE; there is no separate plan to pay for.');
     if (seat.from) assumptions.push('The seat is a starting price; the operating plan sets the cadence and the final figure.');
-    next.push('Book a 15-min call about the vCISO seat with this page attached; the operating plan and runbooks are drafted from your answers.', 'The Snapshot is optional; if you want it, it runs in your own tenant in ten business days.', 'Programs start by runbook once the plan is signed.');
+    next.push('Book a 15-min call about the vCISO seat with this page attached; the operating plan and runbooks are drafted from your answers.', 'The Snapshot is optional; if you want it, it runs in your own tenant in ten business days.', 'The governance programs start by runbook once the plan is signed' + (extras.includes('engineering') ? '; Security Engineering & Architecture starts once it is scoped on a call.' : '.'));
   } else {
     if (extras.includes('ir')) { const p = C.fixed.ir_playbook, t = C.fixed.ttx; lines.push({ sku: 'ir_playbook', group: 'Fixed-fee services', name: p.name, detail: p.line, cadence: 'one time', monthly: 0, annual: 0, oneTime: p.oneTime, pub: false }); lines.push({ sku: 'ttx', group: 'Fixed-fee services', name: t.name, detail: t.line, cadence: 'one time', monthly: 0, annual: 0, oneTime: t.oneTime, pub: false }); }
     vcp('Optional managed program', true);
