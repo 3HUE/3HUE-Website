@@ -17,6 +17,7 @@ export function answerChips(a = {}) {
   if (a.sector && LABELS.sector[a.sector]) chips.push(['Sector', LABELS.sector[a.sector]]);
   if (a.operator && LABELS.operator[a.operator]) chips.push(['Who runs it', LABELS.operator[a.operator]]);
   if (a.timeline && LABELS.timeline[a.timeline]) chips.push(['Timeline', LABELS.timeline[a.timeline]]);
+  if (a.package && LABELS.package[a.package]) chips.push(['Package', LABELS.package[a.package]]);
   return chips;
 }
 
@@ -37,7 +38,7 @@ export function quoteHTML(q, meta, links) {
     ? `<a class="btn btn-primary" href="${esc(links.calendly)}">Book a 15-min call about the vCISO seat</a><a class="btn btn-ghost" href="${esc(links.contact)}?quote=${esc(meta.id)}">Ask for the operating plan</a>`
     : q.lane === 'snapshot'
     ? `<a class="btn btn-primary" href="${esc(links.calendly)}">Book a 15-min call about the Snapshot</a><a class="btn btn-ghost" href="${esc(links.free)}&quote=${esc(meta.id)}">Request a free workspace</a>`
-    : `<a class="btn btn-primary" href="${esc(links.free)}&quote=${esc(meta.id)}">${q.plan === 'free' ? 'Request a free workspace' : 'Request ' + esc(CATALOG.plans[q.plan].name)}</a><a class="btn btn-ghost" href="${esc(links.calendly)}">Book a 15-min call</a>`;
+    : `<a class="btn btn-primary" href="${esc(q.plan === 'free' ? links.free : `${links.contact}?plan=${q.plan}`)}&quote=${esc(meta.id)}">${q.plan === 'free' ? 'Request a free workspace' : 'Request ' + esc(CATALOG.plans[q.plan].name)}</a><a class="btn btn-ghost" href="${esc(links.calendly)}">Book a 15-min call</a>`;
   return `
 <main class="qp">
 <section class="hero qp-hero" aria-labelledby="qpTitle">

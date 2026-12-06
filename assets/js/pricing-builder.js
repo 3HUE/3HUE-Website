@@ -2,8 +2,8 @@
    engine as the server, so what the visitor sees while answering is what lands on their page. The last step verifies a work
    email with a 6-digit code (/api/quote/start, /api/quote/verify) and redirects to /pricing/for/<id>. Off 3hue.net the page
    previews the result locally instead. */
-import { buildQuote, summarize, money, CATALOG } from './pricing-engine.js?v=5ae905ea';
-import { quoteHTML } from './quote-page.js?v=f2dbf855';
+import { buildQuote, summarize, needsPackage, money, CATALOG } from './pricing-engine.js?v=2e3f784c';
+import { quoteHTML } from './quote-page.js?v=bec53529';
 
 const root = document.getElementById('builder');
 const L = { calendly: root.dataset.calendly, contact: root.dataset.contact, pricing: root.dataset.pricing, free: root.dataset.free, snapshot: root.dataset.snapshot, build: location.pathname };
@@ -71,7 +71,11 @@ const STEPS = [
     { v: 'ir', t: 'Incident response', d: 'Plan, playbooks and a tabletop exercise.', i: 'siren' },
     { v: 'vendors', t: 'Vendor compliance', d: 'Third-party risk, by vendor tier.', i: 'vendors', count: { id: 'vendors', label: 'Vendors to cover', min: 1, max: 50, def: 5 } },
     { v: 'engineering', t: 'Engineering remediation', d: 'Hands on keyboards to close findings.', i: 'wrench' },
-    { v: 'board', t: 'Board-ready reporting', d: 'Risk register and quarterly pack, run for you.', i: 'report' } ] },
+    { v: 'board', t: 'Board-ready reporting', d: 'Risk register and quarterly pack, run for you.', i: 'report' } ],
+    // asked, and required, only when the answers put an ISP, RMP, CIRP or VCP line on the quote (needsPackage)
+    pkg: { id: 'package', q: 'Which package do you want for the programs?', type: 'single', options: [
+      { v: 'retainer', t: 'Retainer', d: 'Priced on included consulting hours.', i: 'clock' },
+      { v: 'deliverables', t: 'Deliverables', d: 'Priced on defined deliverables.', i: 'layers' } ] } },
   { id: 'gate', rail: 'Your page', title: 'Your pricing page is ready.', lede: 'Tell us who it is for. We send a six-digit code to your work email, you enter it, and the page opens.', type: 'gate' },
 ];
 
@@ -82,9 +86,11 @@ const rail = $('#pbRail'), panel = $('#pbPanel'), back = $('#pbBack'), next = $(
 
 function load() { try { return JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
 function save() { try { sessionStorage.setItem(KEY, JSON.stringify(answers)); } catch (e) {} }
+function askPackage(s) { return !!s.pkg && needsPackage(answers); }
+function pkgDone(s) { return !askPackage(s) || s.pkg.options.some((o) => o.v === answers[s.pkg.id]); }
 function complete(s) {
   if (s.type === 'single') return !!answers[s.id];
-  if (s.type === 'multi') return (answers[s.id] || []).length >= (s.min || 0) && (s.min === 0 ? answers._seen && answers._seen[s.id] : true);
+  if (s.type === 'multi') return (answers[s.id] || []).length >= (s.min || 0) && (s.min === 0 ? answers._seen && answers._seen[s.id] : true) && pkgDone(s);
   if (s.type === 'group') return s.groups.every((g) => g.type === 'single' ? !!answers[g.id] : (answers[g.id] || []).length > 0);
   return false;
 }
@@ -112,6 +118,7 @@ function render() {
     html += `<div class="pb-opts${s.type === 'multi' && !s.options[0].i ? ' chips' : ''}" role="${s.type === 'single' ? 'radiogroup' : 'group'}">${s.options.map((o) => optionCard(s, o, cur.includes(o.v), s.id)).join('')}</div>`;
     const c = s.options.find((o) => o.count && (answers[s.id] || []).includes(o.v));
     if (c) html += `<div class="pb-count-row"><label for="pbVendors">${esc(c.count.label)}</label><div class="pb-stepper"><button type="button" data-d="-1" aria-label="Fewer">−</button><input id="pbVendors" type="number" min="${c.count.min}" max="${c.count.max}" value="${answers[c.count.id] || c.count.def}"><button type="button" data-d="1" aria-label="More">+</button></div></div>`;
+    if (askPackage(s)) { const g = s.pkg; html += `<div class="pb-sub"><h2>${esc(g.q)}</h2><div class="pb-opts" role="radiogroup">${g.options.map((o) => optionCard(g, o, answers[g.id] === o.v, g.id)).join('')}</div></div>`; }
   } else if (s.type === 'group') {
     html += s.groups.map((g) => { const cur = g.type === 'single' ? [answers[g.id]] : (answers[g.id] || []); return `<div class="pb-sub"><h2>${esc(g.q)}</h2><div class="pb-opts chips" role="${g.type === 'single' ? 'radiogroup' : 'group'}">${g.options.map((o) => optionCard(g, o, cur.includes(o.v), g.id)).join('')}</div></div>`; }).join('');
   } else if (s.type === 'gate') {
@@ -123,14 +130,14 @@ function render() {
   wire(s, wrap); wireGate(wrap);
   paintRail(); paintSummary();
   next.hidden = s.type === 'gate';
-  next.textContent = s.type === 'multi' && s.min === 0 && !(answers[s.id] || []).length ? 'Skip' : step === STEPS.length - 2 ? 'See my page' : 'Continue';
-  next.disabled = s.type !== 'multi' && s.type !== 'gate' && !complete(s);
+  next.textContent = s.type === 'multi' && s.min === 0 && !(answers[s.id] || []).length && !askPackage(s) ? 'Skip' : step === STEPS.length - 2 ? 'See my page' : 'Continue';
+  next.disabled = (s.type !== 'multi' && s.type !== 'gate' && !complete(s)) || !pkgDone(s);
   wrap.tabIndex = -1; if (s.type !== 'gate') setTimeout(() => wrap.focus({ preventScroll: true }), 60); else { const f = wrap.querySelector('input[name=name]'); if (f && !f.value) setTimeout(() => f.focus({ preventScroll: true }), 80); }
   if (window.scrollY > 120) window.scrollTo({ top: root.offsetTop - 16, behavior: reduce ? 'auto' : 'smooth' });
 }
 function wire(s, wrap) {
   wrap.querySelectorAll('input[type=radio], input[type=checkbox]').forEach((inp) => inp.addEventListener('change', () => {
-    const name = inp.name, def = s.type === 'group' ? s.groups.find((g) => g.id === name) : s;
+    const name = inp.name, def = s.type === 'group' ? s.groups.find((g) => g.id === name) : s.pkg && name === s.pkg.id ? s.pkg : s;
     if (def.type === 'single') { answers[name] = inp.value; }
     else {
       let vals = Array.from(wrap.querySelectorAll(`input[name="${name}"]:checked`)).map((i) => i.value);
@@ -143,8 +150,8 @@ function wire(s, wrap) {
     wrap.querySelectorAll(`input[name="${name}"]`).forEach((i) => i.closest('.pb-opt').classList.toggle('on', i.checked));
     if (s.type === 'multi' && s.options.some((o) => o.count)) { render(); return; }
     paintSummary(); paintRail();
-    next.disabled = s.type !== 'multi' && !complete(s);
-    next.textContent = s.type === 'multi' && s.min === 0 && !(answers[s.id] || []).length ? 'Skip' : step === STEPS.length - 2 ? 'See my page' : 'Continue';
+    next.disabled = (s.type !== 'multi' && !complete(s)) || !pkgDone(s);
+    next.textContent = s.type === 'multi' && s.min === 0 && !(answers[s.id] || []).length && !askPackage(s) ? 'Skip' : step === STEPS.length - 2 ? 'See my page' : 'Continue';
     if (s.type === 'single') setTimeout(() => go(step + 1), reduce ? 0 : 420);
     if (s.type === 'group' && complete(s)) next.focus({ preventScroll: true });
   }));
@@ -157,7 +164,7 @@ function wire(s, wrap) {
 }
 function go(i) {
   if (i < 0 || i >= STEPS.length) return;
-  if (i > step && !complete(STEPS[step]) && !(STEPS[step].type === 'multi' && STEPS[step].min === 0)) return;
+  if (i > step && !complete(STEPS[step]) && !(STEPS[step].type === 'multi' && STEPS[step].min === 0 && pkgDone(STEPS[step]))) return;
   if (STEPS[step].type === 'multi' && STEPS[step].min === 0) { answers._seen = Object.assign(answers._seen || {}, { [STEPS[step].id]: true }); save(); }
   dir = i > step ? 1 : -1; step = i; render();
 }
@@ -239,7 +246,7 @@ function wireGate(wrap) {
     } catch (err) { cn.textContent = 'Could not reach the server. Try again in a moment.'; }
   }
 }
-function clean(a) { const c = {}; ['driver', 'frameworks', 'clouds', 'accounts', 'entities', 'ai', 'sector', 'operator', 'timeline', 'extras', 'vendors'].forEach((k) => { if (a[k] !== undefined) c[k] = a[k]; }); return c; }
+function clean(a) { const c = {}; ['driver', 'frameworks', 'clouds', 'accounts', 'entities', 'ai', 'sector', 'operator', 'timeline', 'extras', 'vendors', 'package'].forEach((k) => { if (a[k] !== undefined) c[k] = a[k]; }); if (c.package !== undefined && !needsPackage(a)) delete c.package; return c; }
 function preview(name, company, email) {
   const q = buildQuote(answers); const now = new Date(), exp = new Date(now.getTime() + CATALOG.validityDays * 864e5);
   const html = quoteHTML(q, { id: 'preview', name, company, email, createdAt: now.toISOString(), expiresAt: exp.toISOString(), answers: clean(answers) }, L);
