@@ -1,45 +1,51 @@
 [
  {
   "q": "What if we already have a CISO or CIO?",
-  "a": "That's common. 3HUE's programs are operated by senior information security analysts and architects, and the Virtual CIO or Virtual CISO is an optional component \u2014 you can run the managed programs alongside your own leadership, or use a vCISO flexibly to mentor an incumbent CISO or absorb overflow.",
+  "a": "That's common. 3HUE's programs are operated by senior information security analysts and architects, and leadership is your choice: keep your own security leader and run the managed programs alongside them, add CISO Support (Starter, Standard, or Premium) to back your team, or take the vCISO seat, a named fractional CISO.",
   "k": [
    "ciso",
    "cio",
    "already",
    "have",
    "leader",
-   "existing"
+   "existing",
+   "support"
   ],
   "audio": "faq-00"
  },
  {
-  "q": "What does a Virtual CISO do?",
-  "a": "3HUE's Virtual CISOs are former CISO and CIO professionals who integrate with your leadership to shape security strategy, drive decisions, and oversee compliance \u2014 board-facing expertise without the cost of a full-time executive. There are three leadership options: no vCISO, CISO Support to build an internal capability, or a Fractional CISO as staff augmentation. Typical effort is 68\u2013164 hours a year.",
+  "q": "What does the vCISO seat do?",
+  "a": "The vCISO seat puts a named fractional CISO with your leadership: a monthly cadence, your risk appetite and security policy kept in the Client Vision workspace, the quarterly board pack, and the audit liaison when the auditor arrives. It's leadership, not a program. The three leadership options are no seat if you have a security leader, CISO Support in Starter, Standard, or Premium, or the vCISO seat, with the Regulated and multi-entity vCISO bundle for regulated or multi-entity organizations.",
   "k": [
    "vciso",
    "virtual",
    "ciso",
+   "seat",
    "role",
    "leadership",
-   "fractional"
+   "fractional",
+   "bundle",
+   "options"
   ],
   "audio": "faq-01"
  },
  {
-  "q": "What is the difference between a Virtual CIO and a Virtual CISO?",
-  "a": "The Virtual CIO aligns your IT strategy with business goals and makes sure infrastructure supports growth. The Virtual CISO focuses on cybersecurity: managing risk, shaping security strategy, and regulatory compliance. You can select either or both.",
+  "q": "What is Virtual CIO-as-a-Service?",
+  "a": "It's the name of 3HUE's approach, not a separate service to select: leadership, the managed programs, and Managed Detection & Response run top-down as one program, in one Client Vision workspace. The leadership offers are the vCISO seat, a named fractional CISO; the Regulated and multi-entity vCISO bundle; and CISO Support.",
   "k": [
-   "difference",
    "vcio",
-   "vciso",
    "cio",
-   "ciso"
+   "virtual",
+   "approach",
+   "model",
+   "difference",
+   "service"
   ],
   "audio": "faq-02"
  },
  {
   "q": "Which compliance frameworks do you support?",
-  "a": "SOC 2, PCI-DSS, HIPAA, HITRUST, CMMC, NIST, and ISO \u2014 using a single control framework so one set of controls satisfies multiple regulations. Security Compliance Services keeps you continuously audit-ready with policy compliance tracking, risk assessments, and change detection; clients see up to a 60% reduction in audit preparation time.",
+  "a": "SOC 2, PCI-DSS, HIPAA, HITRUST, CMMC, NIST, and ISO \u2014 using a single control framework so one set of controls satisfies multiple regulations. The managed programs keep you continuously audit-ready with policy compliance tracking, risk assessments, and change detection. When an audit deadline is close, the readiness programs for SOC 2, HIPAA, CMMC Level 2, ISO 27001 / 27701, and the EU AI Act are scoped on a call.",
   "k": [
    "soc",
    "soc2",
@@ -58,7 +64,7 @@
  },
  {
   "q": "How does pricing work?",
-  "a": "3HUE doesn't publish list prices; pricing is determined by scope and commitment. You choose a leadership option (no vCISO, CISO Support, or Fractional CISO), the managed programs you need (ISP, RMP, CIRP, VCP, SCS), and core security services (MDR, managed zero-trust access, managed internet protection). Everything is scoped for a 12-month sprint with no added headcount or tech licenses, and offshore or nearshore options can be as low as 50% of the standard rate. Client Success can build a scoped estimate \u2014 855-374-7129 or info.3hue.net/start-now.",
+  "a": "3HUE publishes its list prices on the Pricing page and the rate card. They're list prices, subject to change, and your price is fixed in the signed order form or statement of work. Managed by 3HUE has three parts: leadership, which is the vCISO seat, the Regulated and multi-entity vCISO bundle, or CISO Support; the managed programs, each an annual subscription in the Retainer or Deliverables package; and Managed Detection & Response. The Client Vision workspace is included. Some work is scoped on a call instead: the AI Governance & Readiness build, the readiness programs, Staff Augmentation, IT Project Management, the on-request add-ons, and Vendor Compliance Program volume pricing. Client Success can walk you through it \u2014 855-374-7129 or info.3hue.net/start-now.",
   "k": [
    "price",
    "pricing",
@@ -68,13 +74,15 @@
    "budget",
    "rates",
    "expensive",
-   "fees"
+   "fees",
+   "list",
+   "quote"
   ],
   "audio": "faq-04"
  },
  {
   "q": "How long does it take to get a program in place?",
-  "a": "3HUE is built for speed: organizations modernize risk and compliance in as fast as 90 days, and a mature SOC 2, PCI-DSS, or CMMC-compliant program can be implemented in under 6 months. Programs run in 12-month sprints with planned workloads.",
+  "a": "3HUE is built for speed: organizations modernize risk and compliance in as fast as 90 days, and a mature SOC 2, PCI-DSS, or CMMC-compliant program can be implemented in under 6 months. The managed programs are annual subscriptions, each run by its own runbook.",
   "k": [
    "long",
    "time",
@@ -106,7 +114,7 @@
  },
  {
   "q": "What happens during a security incident?",
-  "a": "The Cyber-Incident Response Program gives you structured response planning and incident command: clear roles and escalation paths, coordinated containment and recovery, and annual tabletop exercises. With the managed SOC, detection to client notification happens within 15 minutes, and 3HUE's teams have led clients through ransomware, breaches, and insider threats.",
+  "a": "The Cyber Incident Response Program (CIRP) gives you structured response planning and incident command: clear roles and escalation paths, coordinated containment and recovery, and annual tabletop exercises. With Managed Detection & Response, detection to client notification happens within 15 minutes, and 3HUE's teams have led clients through ransomware, breaches, and insider threats.",
   "k": [
    "incident",
    "breach",
@@ -119,24 +127,25 @@
   "audio": "faq-07"
  },
  {
-  "q": "What does the managed SOC include?",
-  "a": "24/7 managed detection and response operated with 3HUE's partner Whitedog, internet threat protection against phishing and spoofing, managed zero-trust network access, and threat hunting plus red-team testing included without additional fees \u2014 across Windows, macOS, Linux, Kubernetes, and virtual platforms, using 50+ commercial and open-source tools.",
+  "q": "What does Managed Detection & Response include?",
+  "a": "Managed Detection & Response, operated with 3HUE's SOC partner Whitedog, gives you 24/7 continuous monitoring, advanced threat detection, and continuous incident response across endpoints and cloud workloads, with client notification within 15 minutes of detection. It comes as MDR \u2014 Complete, MXDR Starter, and the MXDR \u2014 SIEM Add-on: a consolidated XDR platform combining MDR, vulnerability assessment, dark web monitoring, identity security, and external posture management.",
   "k": [
    "soc",
    "mdr",
+   "mxdr",
+   "xdr",
+   "siem",
    "monitoring",
    "24/7",
    "detection",
    "whitedog",
-   "operations",
-   "zero",
-   "trust"
+   "operations"
   ],
   "audio": "faq-08"
  },
  {
   "q": "What is the Risk Management Program?",
-  "a": "The RMP establishes a risk management function that identifies, prioritizes, and mitigates security risk continuously. It prioritizes investment on actual risk, supports risk registers, assessments, and remediation tracking, and prepares you for regulatory reviews and partner due diligence. Effort is 60\u2013472 hours a year depending on your risk landscape.",
+  "a": "The RMP establishes a risk management function that identifies, prioritizes, and mitigates security risk continuously. It prioritizes investment on actual risk, supports risk registers, assessments, and remediation tracking, and prepares you for regulatory reviews and partner due diligence. It supports ISO 31000, NIST RMF, NIST CSF, and COSO ERM, and it's an annual subscription in the Retainer or Deliverables package.",
   "k": [
    "risk",
    "management",
@@ -148,7 +157,7 @@
  },
  {
   "q": "How do you manage vendor and third-party risk?",
-  "a": "The Vendor Compliance Program aligns vendor practices with your risk tolerance, contractual controls, and regulatory expectations; maintains audit-ready vendor assurance documentation; and proactively validates the attack surface of high-risk vendors. Effort is 120\u2013365 hours a year.",
+  "a": "The Vendor Compliance Program aligns vendor practices with your risk tolerance, contractual controls, and regulatory expectations; maintains audit-ready vendor assurance documentation; and proactively validates the attack surface of high-risk vendors. Monitoring is per vendor, tiered by criticality. It's an annual subscription in the Retainer or Deliverables package, and volume pricing is scoped on a call.",
   "k": [
    "vendor",
    "third",
@@ -179,10 +188,11 @@
  },
  {
   "q": "How does an engagement start?",
-  "a": "Schedule a meeting with Client Success for a deep-dive overview and discovery. If you have no program (or no enterprise-wide evaluation in 18+ months), 3HUE recommends a Holistic Risk & Control Posture Assessment first \u2014 you get a risk assessment report, a NIST CSF 2.0 maturity scorecard, a remediation plan, and a plan of actions and milestones. If a program exists, it's a strategic review; if you have an urgent audit deadline, it's a controls gap assessment aligned to your framework. Contact: 855-374-7129, info.3hue.net/start-now, success@3hue.net.",
+  "a": "It depends on where you are. With no formal program, the usual first step is the AI & Security Risk Posture Snapshot. It's optional. It sets up your Client Vision workspace, runs CloudSignals and AI Signals for the ten days, and delivers an AI use-case map, a governance gap view, a readiness assessment, a 90-day action plan, an executive readout, and a decision framework. If a program exists, start with the Snapshot or a 15-minute call. If an audit deadline is close, start with the readiness program for your framework, scoped on a call. Contact: 855-374-7129, info.3hue.net/start-now, success@3hue.net.",
   "k": [
    "start",
    "started",
+   "get",
    "begin",
    "first",
    "step",
@@ -209,16 +219,17 @@
   "audio": "faq-13"
  },
  {
-  "q": "What is the Get-Well methodology?",
-  "a": "Get-Well is 3HUE's structured approach to GRC management with three service levels: Essentials for regulatory compliance, Enhanced for high-risk environments, and Data-Driven for continuous security improvement. It integrates with SCF, NIST, and CIS, and operational workloads are sized to your regulatory requirements and risk appetite.",
+  "q": "What is the AI & Security Risk Posture Snapshot?",
+  "a": "It's the usual first step, and it's optional: you never need it before Managed by 3HUE or any other engagement. Your Client Vision workspace is set up, with CloudSignals and AI Signals running for the ten days, and you get the written deliverables: an AI use-case map, a governance gap view, a readiness assessment, a 90-day action plan, an executive readout for the board or C-suite, and a decision framework. Its list price is on the Pricing page.",
   "k": [
-   "get-well",
-   "getwell",
-   "methodology",
-   "levels",
-   "essentials",
-   "enhanced",
-   "data-driven"
+   "snapshot",
+   "posture",
+   "assessment",
+   "first",
+   "readout",
+   "deliverables",
+   "optional",
+   "ten"
   ],
   "audio": "faq-14"
  },
@@ -238,7 +249,7 @@
  },
  {
   "q": "What happens after a gap assessment?",
-  "a": "The findings become a prioritized remediation plan with named owners and timelines, and 3HUE's Secure Engineering & Architecture team can provide the hands-on engineering to close the gaps. Progress, evidence, and audit readiness are then tracked in Client Vision so nothing stalls before the auditor arrives.",
+  "a": "The findings become a prioritized remediation plan with named owners and timelines, and 3HUE's Security Engineering & Architecture program can provide the hands-on engineering to close the gaps. Progress, evidence, and audit readiness are then tracked in Client Vision so nothing stalls before the auditor arrives.",
   "k": [
    "after",
    "gap",
@@ -268,7 +279,7 @@
  },
  {
   "q": "Who owns remediation?",
-  "a": "Accountability stays with your organization \u2014 each gap gets a named owner in the plan of actions and milestones \u2014 but 3HUE does the heavy lifting: the managed programs track and drive the actions, and the engineering team can execute fixes directly. Your vCISO or the GRC team reports progress to leadership.",
+  "a": "Accountability stays with your organization \u2014 each gap gets a named owner in the plan of actions and milestones \u2014 but 3HUE does the heavy lifting: the managed programs track and drive the actions, and the engineering team can execute fixes directly. The vCISO seat, or the GRC team, reports progress to leadership.",
   "k": [
    "owns",
    "owner",
