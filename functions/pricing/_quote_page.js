@@ -47,7 +47,7 @@ export function quoteHTML(q, meta, links) {
     <p class="lede">${esc(q.headline)} ${q.frameworks.length ? 'Built for ' + esc(q.frameworks.join(', ')) + '.' : ''} Every number is a ${esc(CATALOG.version)} price; the figures are the same ones every client sees.</p>
     <div class="qp-totals">
       <div class="qp-total"><span class="k">Per month</span><b class="num">${money(q.totals.monthly)}</b><small>billed annually</small></div>
-      <div class="qp-total"><span class="k">Per year</span><b class="num">${money(q.totals.annual)}</b><small>${q.totals.annual ? 'plans and programs' : 'nothing recurring yet'}</small></div>
+      <div class="qp-total"><span class="k">Per year</span><b class="num">${money(q.totals.annual)}</b><small>${q.totals.annual ? 'every recurring line' : 'nothing recurring yet'}</small></div>
       <div class="qp-total"><span class="k">One-time</span><b class="num">${money(q.totals.oneTime)}</b><small>${q.credit ? money(q.credit) + ' credited to year one' : 'to start'}</small></div>
     </div>
     <div class="actions center qp-actions">${btns}</div>

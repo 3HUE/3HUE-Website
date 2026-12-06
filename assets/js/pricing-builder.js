@@ -2,8 +2,8 @@
    engine as the server, so what the visitor sees while answering is what lands on their page. The last step verifies a work
    email with a 6-digit code (/api/quote/start, /api/quote/verify) and redirects to /pricing/for/<id>. Off 3hue.net the page
    previews the result locally instead. */
-import { buildQuote, summarize, money, CATALOG } from './pricing-engine.js?v=1aebc23f';
-import { quoteHTML } from './quote-page.js?v=b3ce35b4';
+import { buildQuote, summarize, money, CATALOG } from './pricing-engine.js?v=5ae905ea';
+import { quoteHTML } from './quote-page.js?v=f2dbf855';
 
 const root = document.getElementById('builder');
 const L = { calendly: root.dataset.calendly, contact: root.dataset.contact, pricing: root.dataset.pricing, free: root.dataset.free, snapshot: root.dataset.snapshot, build: location.pathname };
