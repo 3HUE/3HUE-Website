@@ -103,19 +103,19 @@ scene('model', 'The model: three layers', 'media/scene/master.jpg', [
    ], remember='pressure'))
 
 # ---------------------------------------------------------------- 4. Programs (and the leadership office)
-# The tour speaks no prices and no hour figures (the Pricing page and the rate card carry them), so a price change needs no re-voicing.
+# The tour speaks no prices and no hour figures (the Pricing page carries the Client Vision and Snapshot prices, the pricing builder the Managed ones), so a price change needs no re-voicing.
 HUB = choice('Where next, {name}?', [
     opt('Information Security & Privacy Program', 'isp', 'isp'), opt('Risk Management Program', 'rmp', 'rmp'),
     opt('Cyber Incident Response Program', 'cirp', 'cirp'), opt('Vendor Compliance Program', 'vcp', 'vcp'),
     opt('The vCISO seat', 'vciso', 'vciso', 'Leadership, not a program'),
     opt('Continue to the engineering bridge', 'sea', 'continue', 'Security Engineering & Architecture, the fifth program'),
 ])
-PACKAGES = stats([{'n': 'Annual', 'l': 'subscription'}, {'n': '2 packages', 'l': 'Retainer or Deliverables'}, {'n': 'Published', 'l': 'list prices on the Pricing page'}])
+PACKAGES = stats([{'n': 'Annual', 'l': 'subscription'}, {'n': '2 packages', 'l': 'Retainer or Deliverables'}, {'n': 'Priced', 'l': 'in the pricing builder'}])
 scene('isp', 'Information Security & Privacy Program', R + 'isp.jpg', [
     ("This is the Information Security & Privacy Program room — where a formal program is built and kept alive. Policies, standards, a control baseline, and clear ownership, aligned to frameworks like SCF, NIST, or ISO.", None),
     ("The program formalizes roles and responsibilities, drives consistency across security operations and governance, and scales as regulatory or customer demands grow. Most clients see a mature SOC 2, PCI-DSS, or CMMC-aligned program stood up in under six months.",
      chips('What the ISP delivers', ['Policies, standards & control baseline', 'Roles, responsibilities & ownership', 'Consistent governance across operations', 'Scales with regulatory & customer demands'])),
-    ("Like the other governance programs, it's an annual subscription in one of two packages: Retainer, priced on included consulting hours, or Deliverables, priced on defined deliverables. The list prices are on the Pricing page.",
+    ("Like the other governance programs, it's an annual subscription in one of two packages: Retainer, priced on included consulting hours, or Deliverables, priced on defined deliverables. Its list prices come from the pricing builder, which asks for a work email first.",
      PACKAGES),
 ], choice=HUB, cam_=cam(0.58, 0.42, 1.0, 0.5, 0.5, 1.1))
 scene('cirp', 'Cyber Incident Response Program', R + 'cirp.jpg', [
@@ -208,7 +208,7 @@ scene('engage', 'How 3HUE engages', R + 'plan.jpg', [
      chips('Step 2 · Deploy GRC operations', ['GRC system on M365 or your platform', 'Control baseline tailored to your risk', 'Client portal, risk register, vendor profiles', 'Continuous change detection'])),
     ("Step three, security operations: Managed Detection & Response — twenty-four-seven monitoring, advanced threat detection, and continuous incident response across endpoints and cloud workloads — with continuous oversight by the vCISO seat and the GRC team, so incident response never creates a compliance problem.",
      chips('Step 3 · Managed Detection & Response', ['MDR — Complete', 'MXDR Starter', 'MXDR — SIEM Add-on', '24/7 monitoring & continuous incident response'])),
-    ("Pricing follows the same shape. Leadership: the vCISO seat, the Regulated and multi-entity vCISO bundle, or CISO Support. The four governance programs, each an annual subscription in the Retainer or the Deliverables package, and Security Engineering & Architecture, billed by the hour and scoped on a call. And Managed Detection & Response. The Client Vision workspace is included in Managed by 3HUE, and the list prices are published on the Pricing page.",
+    ("Pricing follows the same shape. Leadership: the vCISO seat, the Regulated and multi-entity vCISO bundle, or CISO Support. The four governance programs, each an annual subscription in the Retainer or the Deliverables package, and Security Engineering & Architecture, billed by the hour and scoped on a call. And Managed Detection & Response. The Client Vision workspace is included in Managed by 3HUE, and the pricing builder lists every managed line with its list price, after a work-email check.",
      chips('Pricing follows the same shape', ['Leadership · vCISO seat, the bundle, or CISO Support', 'Governance programs · each Retainer or Deliverables', 'Security Engineering & Architecture · by the hour, scoped on a call', 'Managed Detection & Response', 'Client Vision workspace included in Managed by 3HUE'])),
 ], next='pathway', cam_=cam(0.5, 0.5, 1.0, 0.5, 0.5, 1.1))
 

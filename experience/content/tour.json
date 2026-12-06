@@ -534,7 +534,7 @@
     },
     {
      "id": "isp-3",
-     "text": "Like the other governance programs, it's an annual subscription in one of two packages: Retainer, priced on included consulting hours, or Deliverables, priced on defined deliverables. The list prices are on the Pricing page.",
+     "text": "Like the other governance programs, it's an annual subscription in one of two packages: Retainer, priced on included consulting hours, or Deliverables, priced on defined deliverables. Its list prices come from the pricing builder, which asks for a work email first.",
      "show": {
       "type": "stats",
       "items": [
@@ -547,8 +547,8 @@
         "l": "Retainer or Deliverables"
        },
        {
-        "n": "Published",
-        "l": "list prices on the Pricing page"
+        "n": "Priced",
+        "l": "in the pricing builder"
        }
       ]
      },
@@ -1493,7 +1493,7 @@
     },
     {
      "id": "engage-4",
-     "text": "Pricing follows the same shape. Leadership: the vCISO seat, the Regulated and multi-entity vCISO bundle, or CISO Support. The four governance programs, each an annual subscription in the Retainer or the Deliverables package, and Security Engineering & Architecture, billed by the hour and scoped on a call. And Managed Detection & Response. The Client Vision workspace is included in Managed by 3HUE, and the list prices are published on the Pricing page.",
+     "text": "Pricing follows the same shape. Leadership: the vCISO seat, the Regulated and multi-entity vCISO bundle, or CISO Support. The four governance programs, each an annual subscription in the Retainer or the Deliverables package, and Security Engineering & Architecture, billed by the hour and scoped on a call. And Managed Detection & Response. The Client Vision workspace is included in Managed by 3HUE, and the pricing builder lists every managed line with its list price, after a work-email check.",
      "show": {
       "type": "chips",
       "title": "Pricing follows the same shape",
