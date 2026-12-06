@@ -120,10 +120,11 @@ function chapterLabel(node) {
 function offerChoice(node) {
   const c = node.choice; state.waiting = true; setMode('idle'); $('g-state').textContent = 'your call'; $('g-state').dataset.state = 'paused';
   if (c.type === 'name') return offerName(node);
-  const opts = c.options.filter((o) => !(o.tag && T.programs.includes(o.tag) && o.next === state.node)); // hub: hide the room we're in
+  const rooms = T.rooms || T.programs;
+  const opts = c.options.filter((o) => !(o.tag && rooms.includes(o.tag) && o.next === state.node)); // hub: hide the room we're in
   choicesEl.className = 'choices' + (opts.length > 4 ? ' compact' : '');
   choicesEl.innerHTML = `<div class="prompt">${esc(personalize(c.prompt))}</div>` + opts.map((o, i) => {
-    const done = T.programs.includes(o.next) && state.visited.includes(o.next);
+    const done = rooms.includes(o.next) && state.visited.includes(o.next);
     const rec = recommended(node, o);
     return `<button type="button" data-i="${i}" class="${done ? 'done' : ''}"><i>${i + 1}</i><span><b>${esc(o.label)}</b>${o.sub ? `<small>${esc(o.sub)}</small>` : ''}</span>${rec ? '<em>suggested</em>' : '<span></span>'}</button>`;
   }).join('');
@@ -245,9 +246,10 @@ function buildSummary() {
   lines.push('', 'Rooms you visited:');
   for (const n of seen) { lines.push(`• ${n.chapter} — ${n.lines[0].text}`); }
   const prog = T.programs.filter((p) => state.visited.includes(p));
-  if (prog.length) lines.push('', 'Programs covered: ' + prog.map((p) => T.nodes[p].chapter).join(', '));
+  if (prog.length) lines.push('', 'Managed programs covered: ' + prog.map((p) => T.nodes[p].chapter).join(', '));
+  if (state.visited.includes('vciso')) lines.push('Leadership covered: the vCISO seat (leadership, not a program)');
   lines.push('', 'Recommended next step:');
-  const st = A.state === 'none' ? 'Holistic Risk & Control Posture Assessment (risk report, NIST CSF 2.0 scorecard, remediation plan, POA&M).' : A.state === 'urgent' ? 'Controls Gap Assessment aligned to your framework (SOC 2, HIPAA, CMMC, PCI) with remediation plans and engineering resources.' : A.state === 'partial' ? 'Strategic review of existing plans, policies and controls, then a stakeholder recommendations session.' : 'A discovery meeting with 3HUE Client Success.';
+  const st = A.state === 'none' ? 'The AI & Security Risk Posture Snapshot. It is optional. It sets up your Client Vision workspace with CloudSignals and AI Signals running for the ten days, and delivers an AI use-case map, a governance gap view, a readiness assessment, a 90-day action plan, an executive readout and a decision framework.' : A.state === 'urgent' ? 'The readiness program for your framework (SOC 2, HIPAA, CMMC Level 2, ISO 27001 / 27701 or the EU AI Act), scoped on a call, with a Periodic Controls Gap Assessment, remediation plans and engineering resources.' : A.state === 'partial' ? 'The AI & Security Risk Posture Snapshot (optional) or a 15-minute call with Client Success; then choose your managed programs, each in the Retainer or Deliverables package.' : 'A discovery meeting with 3HUE Client Success.';
   lines.push(`• ${st}`, '', `3HUE Client Success · ${T.contact.phone} · ${T.contact.email} · ${T.contact.web}`);
   return { text: lines.join('\n'), visited: state.visited.slice(), answers: { ...A }, name: state.name, guide: guideInfo().name };
 }

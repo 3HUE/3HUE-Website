@@ -38,7 +38,7 @@ def opt(label, next, tag=None, sub=None): return {'label': label, 'next': next, 
 # ---------------------------------------------------------------- 1. Arrival
 scene('arrive', 'Arrival', R + 'vision.jpg', [
     L("Welcome to 3HUE. I'm Ava, and I'll be your guide through the building today.", who='ava'),
-    L("Everything you're about to see is real: six managed security programs, an engineering team, a boardroom, and the pathway that connects them. It's how 3HUE turns governance into decisions executives can act on.", who='ava'),
+    L("Everything you're about to see is real: five managed security programs, the leadership office, an engineering bridge, a boardroom, and the pathway that connects them. It's how 3HUE turns governance into decisions executives can act on.", who='ava'),
     L("One quick thing before we walk — what should I call you? Say it or type it. Or skip it, and we'll just get going.", who='ava'),
 ], cam_=cam(0.5, 0.55, 1.0, 0.5, 0.5, 1.10), title='Inside 3HUE',
    choice={'type': 'name', 'prompt': 'What should I call you?', 'next': 'meet', 'remember': 'name'})
@@ -87,73 +87,69 @@ scene('why', 'Why this building exists', R + 'boardroom.jpg', [
 # ---------------------------------------------------------------- 3. The model
 scene('model', 'The model: three layers', 'media/scene/master.jpg', [
     ("Here's the whole building at once. 3HUE calls it Virtual CIO-as-a-Service, and it's built top-down in three layers.",
-     chips('Three layers, one program', ['01 · GRC management layer — tone at the top', '02 · Secure Engineering & Architecture', '03 · Security Operations — 24/7 SOC'])),
-    ("The wings are the GRC management layer — six managed programs that set policy, manage risk, respond to incidents, validate vendors, and keep you audit-ready. Above them, the engineering bridge turns those findings into architecture and hands-on fixes. And underneath everything, a managed security operations center watches in real time.", None),
+     chips('Three layers, one program', ['01 · GRC management layer — tone at the top', '02 · Security Engineering & Architecture', '03 · Security Operations — Managed Detection & Response'])),
+    ("The wings are the GRC management layer. The vCISO seat sets the tone at the top, and four managed programs set policy, manage risk, respond to incidents, and validate vendors. Above them, the engineering bridge, Security Engineering & Architecture, is the fifth managed program: it turns findings into architecture and hands-on fixes. And underneath everything, Managed Detection & Response watches in real time.",
+     chips('Five managed programs', ['Information Security & Privacy Program (ISP)', 'Risk Management Program (RMP)', 'Cyber Incident Response Program (CIRP)', 'Vendor Compliance Program (VCP)', 'Security Engineering & Architecture (SEA)'])),
     L("Each program is a room. We won't visit every one unless you want to — so tell me where the pressure is right now, {name}, and I'll take you there first.",
       plain="Each program is a room. We won't visit every one unless you want to — so tell me where the pressure is right now, and I'll take you there first."),
 ], cam_=cam(0.5, 0.45, 1.25, 0.5, 0.5, 1.0),
    choice=choice('Where is the pressure most acute right now?', [
-       opt('Incidents and response readiness', 'cirp', 'cirp', 'Cyber-Incident Response Program'),
-       opt('Audits and compliance deadlines', 'scs', 'scs', 'Security Compliance Services'),
-       opt('Risk visibility for leadership', 'rmp', 'rmp', 'Risk Management Program'),
-       opt('Third-party and vendor risk', 'vcp', 'vcp', 'Vendor Compliance Program'),
-       opt('We need to build the program itself', 'isp', 'isp', 'Information Security Program'),
-       opt('We lack senior security leadership', 'vciso', 'vciso', 'Virtual CISO'),
+       opt('Incidents and response readiness', 'cirp', 'cirp', 'Cyber Incident Response Program (CIRP)'),
+       opt('Audits and compliance deadlines', 'isp', 'audit', 'Information Security & Privacy Program (ISP)'),
+       opt('Risk visibility for leadership', 'rmp', 'rmp', 'Risk Management Program (RMP)'),
+       opt('Third-party and vendor risk', 'vcp', 'vcp', 'Vendor Compliance Program (VCP)'),
+       opt('We need to build the program itself', 'isp', 'isp', 'Information Security & Privacy Program (ISP)'),
+       opt('We lack senior security leadership', 'vciso', 'vciso', 'The vCISO seat: leadership, not a program'),
    ], remember='pressure'))
 
-# ---------------------------------------------------------------- 4. Programs
+# ---------------------------------------------------------------- 4. Programs (and the leadership office)
+# The tour speaks no prices and no hour figures (the Pricing page and the rate card carry them), so a price change needs no re-voicing.
 HUB = choice('Where next, {name}?', [
-    opt('Information Security Program', 'isp', 'isp'), opt('Cyber-Incident Response Program', 'cirp', 'cirp'),
-    opt('Virtual CISO', 'vciso', 'vciso'), opt('Risk Management Program', 'rmp', 'rmp'),
-    opt('Security Compliance Services', 'scs', 'scs'), opt('Vendor Compliance Program', 'vcp', 'vcp'),
-    opt('Continue to the engineering bridge', 'sea', 'continue'),
+    opt('Information Security & Privacy Program', 'isp', 'isp'), opt('Risk Management Program', 'rmp', 'rmp'),
+    opt('Cyber Incident Response Program', 'cirp', 'cirp'), opt('Vendor Compliance Program', 'vcp', 'vcp'),
+    opt('The vCISO seat', 'vciso', 'vciso', 'Leadership, not a program'),
+    opt('Continue to the engineering bridge', 'sea', 'continue', 'Security Engineering & Architecture, the fifth program'),
 ])
-scene('isp', 'Information Security Program', R + 'isp.jpg', [
-    ("This is the Information Security Program room — where a formal program is built and kept alive. Policies, standards, a control baseline, and clear ownership, aligned to frameworks like SCF, NIST, or ISO.", None),
+PACKAGES = stats([{'n': 'Annual', 'l': 'subscription'}, {'n': '2 packages', 'l': 'Retainer or Deliverables'}, {'n': 'Published', 'l': 'list prices on the Pricing page'}])
+scene('isp', 'Information Security & Privacy Program', R + 'isp.jpg', [
+    ("This is the Information Security & Privacy Program room — where a formal program is built and kept alive. Policies, standards, a control baseline, and clear ownership, aligned to frameworks like SCF, NIST, or ISO.", None),
     ("The program formalizes roles and responsibilities, drives consistency across security operations and governance, and scales as regulatory or customer demands grow. Most clients see a mature SOC 2, PCI-DSS, or CMMC-aligned program stood up in under six months.",
      chips('What the ISP delivers', ['Policies, standards & control baseline', 'Roles, responsibilities & ownership', 'Consistent governance across operations', 'Scales with regulatory & customer demands'])),
-    ("It runs as a managed program in twelve-month sprints — typically ninety-six to two hundred and forty-four hours a year, with about one hundred and twenty of those keeping SOC 2 evidence current.",
-     stats([{'n': '96–244 h', 'l': 'annual commit'}, {'n': '~120 h', 'l': 'annual SOC 2 maintenance'}, {'n': '< 6 mo', 'l': 'to a mature compliant program'}])),
+    ("Like every managed program, it's an annual subscription in one of two packages: Retainer, priced on included consulting hours, or Deliverables, priced on defined deliverables. The list prices are on the Pricing page.",
+     PACKAGES),
 ], choice=HUB, cam_=cam(0.58, 0.42, 1.0, 0.5, 0.5, 1.1))
-scene('cirp', 'Cyber-Incident Response Program', R + 'cirp.jpg', [
+scene('cirp', 'Cyber Incident Response Program', R + 'cirp.jpg', [
     ("The incident response room. When something goes wrong at two in the morning, this is the program that decides who does what, in what order, and who gets told.", None),
     ("CIRP delivers structured response planning and incident command: clear roles and escalation paths for crisis scenarios, coordinated containment and recovery, and tabletop exercises so the first real incident isn't the first rehearsal.",
      chips('Prepare → Detect → Contain → Investigate → Recover', ['Response planning & playbooks', 'Incident command & escalation paths', 'Annual simulations and tabletop exercises', 'Lessons learned flow back into the risk register'])),
-    ("3HUE's teams have led clients through ransomware, data breaches, and insider threats — calm in crisis, clarity through chaos. As a managed program it's seventy to one hundred and twenty hours a year.",
-     stats([{'n': '70–120 h', 'l': 'annual commit'}, {'n': '15 min', 'l': 'detection to client notification with the SOC'}, {'n': '24/7', 'l': 'incident coordination'}])),
+    ("3HUE's teams have led clients through ransomware, data breaches, and insider threats — calm in crisis, clarity through chaos. The Cyber Incident Response Program is an annual subscription, in the Retainer or the Deliverables package.",
+     stats([{'n': '2 packages', 'l': 'Retainer or Deliverables'}, {'n': '15 min', 'l': 'detection to client notification'}, {'n': '24/7', 'l': 'incident coordination'}])),
 ], choice=HUB, cam_=cam(0.55, 0.42, 1.0, 0.5, 0.5, 1.1))
-scene('vciso', 'Virtual CISO', R + 'vciso.jpg', [
-    ("The executive advisory office. A Virtual CISO is a former CISO who sits with your leadership — shaping strategy, driving decisions, and owning the security conversation with the board.", None),
-    ("There are three leadership options: no vCISO if you already have one, CISO Support to build an internal capability, or a Fractional CISO as staff augmentation. Either way, you get board-facing expertise without the cost of a full-time executive hire.",
-     chips('Leadership options', ['Option 1 · No vCISO — you have a security leader', 'Option 2 · CISO Support — build internal capability', 'Option 3 · Fractional CISO — staff augmentation'])),
-    ("A vCISO engagement runs sixty-eight to one hundred and sixty-four hours a year, and it's the resource that can capably carry M&A due diligence, audits, and the questions a board asks after a peer gets breached.",
-     stats([{'n': '68–164 h', 'l': 'annual commit'}, {'n': '3', 'l': 'engagement models'}, {'n': 'Board-ready', 'l': 'risk & compliance reporting'}])),
+scene('vciso', 'The vCISO seat', R + 'vciso.jpg', [
+    ("The executive office. This room isn't a program: it's leadership. The vCISO seat puts a named fractional CISO with your leadership, shaping strategy, driving decisions, and owning the security conversation with the board.", None),
+    ("There are three ways to cover leadership. No seat, if you already have a security leader. CISO Support, in Starter, Standard, or Premium, to back your own team. Or the vCISO seat, and for regulated or multi-entity organizations, the Regulated and multi-entity vCISO bundle.",
+     chips('Leadership options', ['Option 1 · No seat — you have a security leader', 'Option 2 · CISO Support — Starter, Standard or Premium', 'Option 3 · The vCISO seat — or the Regulated and multi-entity vCISO bundle'])),
+    ("The seat keeps a monthly cadence, holds your risk appetite and security policy in the Client Vision workspace, brings the quarterly board pack, and acts as audit liaison when the auditor arrives. It's the resource that can capably carry M&A due diligence, and the questions a board asks after a peer gets breached.",
+     stats([{'n': 'Monthly', 'l': 'leadership cadence'}, {'n': 'Quarterly', 'l': 'board pack'}, {'n': 'Board-ready', 'l': 'risk & compliance reporting'}])),
 ], choice=HUB, cam_=cam(0.5, 0.45, 1.0, 0.5, 0.5, 1.1))
 scene('rmp', 'Risk Management Program', R + 'rmp.jpg', [
     ("The risk room. The Risk Management Program establishes a real risk function: identify, prioritize, and mitigate — and then keep doing it, so leadership sees risk posture as a living picture, not an annual report.", None),
     ("It prioritizes security investments on actual risk instead of fear, supports risk registers, assessments, and remediation tracking, and builds a culture where decisions are risk-informed. It also makes you ready for regulatory reviews and partner due diligence.",
      chips('What the RMP delivers', ['Enterprise risk strategy & oversight', 'Risk register, assessments & treatment tracking', 'Investment prioritized on real risk', 'Ready for regulators and partner due diligence'])),
-    ("Effort scales with your risk landscape — sixty to four hundred and seventy-two hours a year, with about one hundred and forty-four for SOC 2 risk activities.",
-     stats([{'n': '60–472 h', 'l': 'annual commit'}, {'n': '~144 h', 'l': 'annual SOC 2 maintenance'}, {'n': 'Continuous', 'l': 'risk monitoring & advisory'}])),
-], choice=HUB, cam_=cam(0.55, 0.42, 1.0, 0.5, 0.5, 1.1))
-scene('scs', 'Security Compliance Services', R + 'scs.jpg', [
-    ("The compliance room — Security Compliance Services. The job here is continuous audit-readiness: never scrambling before an audit, because evidence is being collected and controls are being validated all year.", None),
-    ("Continuous change detection watches your systems for unauthorized changes and misconfigurations; policy compliance tracking maps requirements to controls and evidence; and audit stakeholders are prepared before the auditor arrives. Clients see up to a sixty percent reduction in audit preparation time.",
-     chips('What SCS delivers', ['Continuous change detection & exception resolution', 'Requirements → controls → evidence traceability', 'Audit stakeholder preparation', 'SOC 2, PCI-DSS, HIPAA, HITRUST, CMMC — one control framework'])),
-    ("As a managed program it's sixty to one hundred and twenty hours a year — about sixty of those maintaining SOC 2 across Security, Confidentiality, and Availability.",
-     stats([{'n': '60–120 h', 'l': 'annual commit'}, {'n': '−60%', 'l': 'audit preparation time'}, {'n': '1', 'l': 'control framework for every regulation'}])),
+    ("It supports ISO 31000, NIST RMF, NIST CSF, and COSO ERM, and like every managed program, it's an annual subscription, in the Retainer or the Deliverables package.",
+     stats([{'n': 'Annual', 'l': 'subscription'}, {'n': '2 packages', 'l': 'Retainer or Deliverables'}, {'n': 'Continuous', 'l': 'risk monitoring & advisory'}])),
 ], choice=HUB, cam_=cam(0.55, 0.42, 1.0, 0.5, 0.5, 1.1))
 scene('vcp', 'Vendor Compliance Program', R + 'vcp.jpg', [
     ("The third-party risk room. Your risk doesn't stop at your firewall — it lives in every supplier with access to your data. The Vendor Compliance Program manages that exposure continuously.", None),
     ("It aligns vendor practices with your risk tolerance, contractual controls, and regulatory expectations; keeps audit-ready documentation of vendor assurance; and validates the attack surface of high-risk vendors proactively rather than after an incident.",
      chips('What the VCP delivers', ['Vendor profiles, tiers & minimum requirements', 'Contract review & ongoing monitoring', 'Attack-surface posture validation', 'Audit-ready vendor assurance records'])),
-    ("Effort follows the size of your vendor estate — one hundred and twenty to three hundred and sixty-five hours a year, with about two hundred and forty of those tied to SOC 2 vendor management.",
-     stats([{'n': '120–365 h', 'l': 'annual commit'}, {'n': '~240 h', 'l': 'annual SOC 2 maintenance'}, {'n': 'Continuous', 'l': 'third-party assurance'}])),
+    ("It follows the size of your vendor estate: monitoring is per vendor, tiered by criticality, and the program is an annual subscription, in the Retainer or the Deliverables package.",
+     stats([{'n': 'Per vendor', 'l': 'tiered by criticality'}, {'n': '2 packages', 'l': 'Retainer or Deliverables'}, {'n': 'Continuous', 'l': 'third-party assurance'}])),
 ], choice=HUB, cam_=cam(0.6, 0.42, 1.0, 0.5, 0.5, 1.1))
 
 # ---------------------------------------------------------------- 5. Engineering bridge
-scene('sea', 'Secure Engineering & Architecture', R + 'sea.jpg', [
-    ("Up on the bridge: Secure Engineering and Architecture. Governance finds the gaps — this team closes them. Advisory, design, and hands-on engineering across Architecture, Build, Secure, and Operate.",
+scene('sea', 'Security Engineering & Architecture', R + 'sea.jpg', [
+    ("Up on the bridge: Security Engineering & Architecture, the fifth managed program. Governance finds the gaps — this team closes them. Advisory, design, and hands-on engineering across Architecture, Build, Secure, and Operate.",
      chips('ISG-SEA', ['Architecture', 'Build', 'Secure', 'Operate'])),
     ("This is what makes the model different from a report. A finding in a risk room becomes a design change, a hardened configuration, or an identity control — and it's tracked back to the risk register when it's done.", None),
     ("Everything here is delivered on your platform. For organizations under about five thousand information assets, 3HUE deploys its GRC system on your Microsoft 365 tenant; if you already run an enterprise GRC platform, the team configures and maintains that instead.",
@@ -167,7 +163,7 @@ scene('fabric', 'The fabric & Client Vision', R + 'vision.jpg', [
      chips('Client Vision', ['Posture', 'Priorities', 'Progress', 'Decisions'])),
     ("Continuous change detection feeds it in real time — inspectors for Azure, AWS, Microsoft 365, and endpoint agents across on-premises and cloud — with actionable indicators of risk defined in your runbooks.",
      card('Continuous change detection', 'Real-time detection of unauthorized changes and misconfigurations, with risk-posture notifications tied to your GRC runbooks.', 'media/systems/change-detection.png')),
-    ("Underneath, the managed SOC — operated with 3HUE's partner Whitedog — provides twenty-four-seven detection and response, threat hunting, and red-team testing, with client notification within fifteen minutes of detection.",
+    ("Underneath, Managed Detection & Response — operated with 3HUE's SOC partner Whitedog — provides twenty-four-seven monitoring, advanced threat detection, and continuous incident response across endpoints and cloud workloads, with client notification within fifteen minutes of detection.",
      stats([{'n': '24/7', 'l': 'managed detection & response'}, {'n': '15 min', 'l': 'detection to notification'}, {'n': '50+', 'l': 'commercial & open-source tools'}])),
 ], next='exec', cam_=cam(0.5, 0.5, 1.15, 0.5, 0.5, 1.0))
 
@@ -184,35 +180,36 @@ scene('exec', 'Executive Alignment & Decisions', R + 'boardroom.jpg', [
        opt('The Board', 'exec-board', 'board', 'Enterprise value, oversight'),
    ], remember='lens'))
 scene('exec-ceo', 'For the CEO', R + 'boardroom.jpg', [
-    ("For the CEO, security is about trust, brand, and momentum. A Virtual CISO delivers board-level cybersecurity leadership that connects risk to innovation and growth. Managed GRC programs integrate governance into daily operations so regulatory exposure shrinks and the company keeps its agility.",
+    ("For the CEO, security is about trust, brand, and momentum. The vCISO seat delivers board-level cybersecurity leadership that connects risk to innovation and growth. Managed GRC programs integrate governance into daily operations so regulatory exposure shrinks and the company keeps its agility.",
      chips('CEO outcomes', ['Stronger customer trust & brand loyalty', 'Revenue growth through secure innovation', 'No high-impact incident stalling strategic initiatives'])),
-    ("And the managed SOC protects uptime and customer trust in real time. The argument to make: quantify avoided costs — breach recovery, lost deals, delayed M&A — and frame security as what lets the company move faster, not slower.", None),
+    ("And Managed Detection & Response protects uptime and customer trust in real time. The argument to make: quantify avoided costs — breach recovery, lost deals, delayed M&A — and frame security as what lets the company move faster, not slower.", None),
 ], next='engage', cam_=cam(0.45, 0.5, 1.05, 0.5, 0.5, 1.12))
 scene('exec-cfo', 'For the CFO', R + 'boardroom.jpg', [
-    ("For the CFO, the case is financial risk management. A Virtual CISO aligns cybersecurity with enterprise risk to improve cost control. Managed GRC programs reduce compliance costs and audit effort by embedding controls into daily operations — audit prep stops being a fire drill.",
+    ("For the CFO, the case is financial risk management. The vCISO seat aligns cybersecurity with enterprise risk to improve cost control. Managed GRC programs reduce compliance costs and audit effort by embedding controls into daily operations — audit prep stops being a fire drill.",
      chips('CFO outcomes', ['Reduced financial & reputational exposure', 'Lower total cost of maintaining compliance', 'Predictable security spend aligned to goals'])),
-    ("The managed SOC delivers twenty-four-seven response at a predictable cost with no added headcount or tech licenses. Show the ROI as breach costs avoided, audit savings, and — critically — budget volatility removed.", None),
+    ("Managed Detection & Response delivers twenty-four-seven response at a predictable cost with no added headcount or tech licenses. Show the ROI as breach costs avoided, audit savings, and — critically — budget volatility removed.", None),
 ], next='engage', cam_=cam(0.55, 0.5, 1.05, 0.5, 0.5, 1.12))
 scene('exec-cio', 'For the CIO', R + 'boardroom.jpg', [
-    ("For the CIO, security has to be a delivery enabler. A Virtual CISO integrates security strategy into IT planning and architecture so modernization is risk-aligned from the start. Managed GRC embeds controls into delivery pipelines, which improves roadmap velocity and audit readiness at the same time.",
+    ("For the CIO, security has to be a delivery enabler. The vCISO seat integrates security strategy into IT planning and architecture so modernization is risk-aligned from the start. Managed GRC embeds controls into delivery pipelines, which improves roadmap velocity and audit readiness at the same time.",
      chips('CIO outcomes', ['Faster delivery of digital initiatives with less risk', 'Security-aligned IT execution that scales', 'Fewer disruptions from cyber incidents'])),
-    ("The managed SOC watches infrastructure and workloads around the clock and takes load off internal teams. Map the investment to KPIs the CIO already reports: faster deployment, fewer audit findings, better SLA compliance.", None),
+    ("Managed Detection & Response watches infrastructure and workloads around the clock and takes load off internal teams. Map the investment to KPIs the CIO already reports: faster deployment, fewer audit findings, better SLA compliance.", None),
 ], next='engage', cam_=cam(0.5, 0.45, 1.05, 0.5, 0.5, 1.12))
 scene('exec-board', 'For the Board', R + 'boardroom.jpg', [
-    ("For the Board, it's about enterprise value and oversight. A Virtual CISO aligns cybersecurity with strategy and board risk oversight — enabling secure execution of growth, M&A, and innovation. Managed GRC reinforces governance with embedded controls that lower audit risk and improve the board's reporting posture.",
+    ("For the Board, it's about enterprise value and oversight. The vCISO seat aligns cybersecurity with strategy and board risk oversight — enabling secure execution of growth, M&A, and innovation. Managed GRC reinforces governance with embedded controls that lower audit risk and improve the board's reporting posture.",
      chips('Board outcomes', ['Stakeholder confidence through governance transparency', 'Faster time-to-market through trusted transformation', 'Reduced regulatory & reputational exposure'])),
-    ("The managed SOC gives twenty-four-seven visibility and board assurance on incident response. Tell fiduciary-aligned stories — governance lapses, disclosure risk, recovery leadership — and use peer benchmarks to show where similar companies invest to stay compliant and competitive.", None),
+    ("Managed Detection & Response gives twenty-four-seven visibility and board assurance on incident response. Tell fiduciary-aligned stories — governance lapses, disclosure risk, recovery leadership — and use peer benchmarks to show where similar companies invest to stay compliant and competitive.", None),
 ], next='engage', cam_=cam(0.5, 0.5, 1.12, 0.5, 0.5, 1.0))
 
 # ---------------------------------------------------------------- 8. How we engage
 scene('engage', 'How 3HUE engages', R + 'plan.jpg', [
-    ("So how does an engagement actually run? Three steps. Step one, govern and plan: we align on deliverables in a client operating plan, set operational workload retainers, define performance reporting, and publish a shared responsibility matrix so nothing falls between the cracks.",
-     chips('Step 1 · Govern & plan', ['Client operating plan', 'Workload retainers in 12-month sprints', 'Performance reporting', 'Shared responsibility matrix'])),
+    ("So how does an engagement actually run? Three steps. Step one, govern and plan: each program is scoped in a client operating plan with its own runbook, performance reporting is defined, and a shared responsibility matrix is agreed so nothing falls between the cracks.",
+     chips('Step 1 · Govern & plan', ['Client operating plan', 'A runbook for each program', 'Performance reporting', 'Shared responsibility matrix'])),
     ("Step two, GRC operations: deploy the GRC system on your M365 tenant or your enterprise platform, define the control baseline, and operationalize the managed programs — secure share, request workflows, client portal, risk register, vendor profiles, action plans, and BI.",
      chips('Step 2 · Deploy GRC operations', ['GRC system on M365 or your platform', 'Control baseline tailored to your risk', 'Client portal, risk register, vendor profiles', 'Continuous change detection'])),
-    ("Step three, security operations: the managed SOC — detection and response, internet threat protection, zero-trust network access, threat hunting and red-team testing — with continuous oversight by your vCISO and GRC team, so incident response never creates a compliance problem.",
-     chips('Step 3 · Managed SOC', ['MDR across endpoints, servers & cloud', 'Internet threat protection', 'Managed zero-trust network access', 'Threat hunting & red-team testing'])),
-    ("Pricing follows the same shape: choose a leadership option, choose your managed programs, choose your core security services. Everything is scoped and committed for the year — no surprise headcount, no tech licenses to carry.", None),
+    ("Step three, security operations: Managed Detection & Response — twenty-four-seven monitoring, advanced threat detection, and continuous incident response across endpoints and cloud workloads — with continuous oversight by the vCISO seat and the GRC team, so incident response never creates a compliance problem.",
+     chips('Step 3 · Managed Detection & Response', ['MDR — Complete', 'MXDR Starter', 'MXDR — SIEM Add-on', '24/7 monitoring & continuous incident response'])),
+    ("Pricing follows the same shape. Leadership: the vCISO seat, the Regulated and multi-entity vCISO bundle, or CISO Support. The managed programs, each in the Retainer or the Deliverables package. And Managed Detection & Response. The Client Vision workspace is included in Managed by 3HUE, and the list prices are published on the Pricing page.",
+     chips('Pricing follows the same shape', ['Leadership · vCISO seat, the bundle, or CISO Support', 'Programs · each Retainer or Deliverables', 'Managed Detection & Response', 'Client Vision workspace included in Managed by 3HUE'])),
 ], next='pathway', cam_=cam(0.5, 0.5, 1.0, 0.5, 0.5, 1.1))
 
 # ---------------------------------------------------------------- 9. Pathway & getting started
@@ -224,22 +221,23 @@ scene('pathway', 'Enterprise Maturity Pathway', 'media/scene/master.jpg', [
    choice=choice('Where is your organization today?', [
        opt('No formal program in place', 'start-none', 'none', 'Or no enterprise-wide evaluation recently'),
        opt('A program exists, but needs a strategic review', 'start-partial', 'partial'),
-       opt('Urgent audit deadline or compliance gap', 'start-urgent', 'urgent', 'SOC 2, HIPAA, CMMC, PCI'),
+       opt('Urgent audit deadline or compliance gap', 'start-urgent', 'urgent', 'SOC 2, HIPAA, CMMC, ISO 27001, EU AI Act'),
    ], remember='state'))
+SNAPSHOT = chips('The Snapshot includes', ['Client Vision workspace set up', 'CloudSignals & AI Signals running for the ten days', 'AI use-case map', 'Governance gap view', 'Readiness assessment', '90-day action plan', 'Executive readout', 'Decision framework'])
 scene('start-none', 'Getting started', R + 'hallway-1.jpg', [
-    ("With no program in place, the right first step is a Holistic Risk and Control Posture Assessment — especially if it's been more than eighteen months since an enterprise-wide evaluation.",
-     chips('What you get', ['Formal risk assessment report', 'NIST CSF 2.0 maturity scorecard', 'Security architecture remediation plan', 'Plan of actions & milestones', 'Cyber-risk advisory retainer'])),
-    ("It starts with a meeting with Client Success for a deep-dive overview and initial discovery. From there you'll have a scorecard, a remediation plan, and a plan of actions and milestones to build the program on.", None),
+    ("With no formal program in place, the usual first step is the AI & Security Risk Posture Snapshot. It's optional: you never need it before Managed by 3HUE or any other engagement.",
+     SNAPSHOT),
+    ("Your Client Vision workspace is set up, with CloudSignals and AI Signals running for the ten days. Then come the written deliverables: an AI use-case map, a governance gap view, a readiness assessment, a ninety-day action plan, an executive readout, and a decision framework.", None),
 ], next='close', cam_=cam(0.5, 0.5, 1.0, 0.5, 0.5, 1.1))
 scene('start-partial', 'Getting started', R + 'hallway-3.jpg', [
-    ("With a program already in place, the first step is a strategic review: 3HUE reviews your existing plans, policies, and controls for modernization opportunities.",
-     chips('What you get', ['Review of existing plans, policies & controls', 'Modernization opportunities', 'Stakeholder recommendations session'])),
-    ("It starts with a discovery meeting with Client Success, followed by a second session with your stakeholders to walk through the recommendations — then you decide which managed programs to switch on.", None),
+    ("With a program already in place, there are two easy ways in: the AI & Security Risk Posture Snapshot, for a fresh read on where your program stands, or a fifteen-minute call with Client Success to talk through what you have.",
+     chips('Two ways in', ['AI & Security Risk Posture Snapshot (optional)', 'A 15-minute call with Client Success'])),
+    ("From there, you decide which managed programs to switch on, and in which package: Retainer or Deliverables.", None),
 ], next='close', cam_=cam(0.5, 0.5, 1.0, 0.5, 0.5, 1.1))
 scene('start-urgent', 'Getting started', R + 'hallway-2.jpg', [
-    ("When the deadline is real, the first step is a Controls Gap Assessment aligned to your framework — SOC 2, HIPAA, CMMC, or PCI — delivered fast.",
-     chips('What you get', ['Controls gap assessment aligned to your framework', 'Gap reports & remediation plans', 'Engineering resources to close gaps'])),
-    ("Discovery with Client Success, then a stakeholder session on the recommendations, and engineering resources standing by to close the gaps before the auditor does.", None),
+    ("When the deadline is real, the first step is the readiness program for your framework — SOC 2, HIPAA, CMMC Level 2, ISO 27001 or 27701, or the EU AI Act — scoped on a call.",
+     chips('What you get', ['A readiness program for your framework, scoped on a call', 'Periodic Controls Gap Assessment against the framework', 'Remediation plans', 'Engineering resources to close gaps'])),
+    ("A Periodic Controls Gap Assessment shows where you stand against the framework, and engineering resources stand by to close the gaps before the auditor does.", None),
 ], next='close', cam_=cam(0.5, 0.5, 1.0, 0.5, 0.5, 1.1))
 
 # ---------------------------------------------------------------- 10. Close
@@ -259,8 +257,9 @@ scene('close', 'Before you go', R + 'vision.jpg', [
 TOUR = {
     'guide': G, 'guides': GUIDES,
     'start': 'arrive',
-    'chapters': ['arrive', 'why', 'model', 'isp', 'cirp', 'vciso', 'rmp', 'scs', 'vcp', 'sea', 'fabric', 'exec', 'engage', 'pathway', 'close'],
-    'programs': ['isp', 'cirp', 'vciso', 'rmp', 'scs', 'vcp'],
+    'chapters': ['arrive', 'why', 'model', 'isp', 'rmp', 'cirp', 'vcp', 'vciso', 'sea', 'fabric', 'exec', 'engage', 'pathway', 'close'],
+    'programs': ['isp', 'rmp', 'cirp', 'vcp', 'sea'],          # the five managed programs
+    'rooms': ['isp', 'rmp', 'cirp', 'vcp', 'vciso'],          # the hub's rooms: four programs and the leadership office
     'contact': {'phone': '855-374-7129', 'web': 'https://info.3hue.net/start-now', 'email': 'success@3hue.net'},
     'nodes': N,
 }
