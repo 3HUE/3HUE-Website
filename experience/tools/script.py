@@ -115,7 +115,7 @@ scene('isp', 'Information Security & Privacy Program', R + 'isp.jpg', [
     ("This is the Information Security & Privacy Program room — where a formal program is built and kept alive. Policies, standards, a control baseline, and clear ownership, aligned to frameworks like SCF, NIST, or ISO.", None),
     ("The program formalizes roles and responsibilities, drives consistency across security operations and governance, and scales as regulatory or customer demands grow. Most clients see a mature SOC 2, PCI-DSS, or CMMC-aligned program stood up in under six months.",
      chips('What the ISP delivers', ['Policies, standards & control baseline', 'Roles, responsibilities & ownership', 'Consistent governance across operations', 'Scales with regulatory & customer demands'])),
-    ("Like every managed program, it's an annual subscription in one of two packages: Retainer, priced on included consulting hours, or Deliverables, priced on defined deliverables. The list prices are on the Pricing page.",
+    ("Like the other governance programs, it's an annual subscription in one of two packages: Retainer, priced on included consulting hours, or Deliverables, priced on defined deliverables. The list prices are on the Pricing page.",
      PACKAGES),
 ], choice=HUB, cam_=cam(0.58, 0.42, 1.0, 0.5, 0.5, 1.1))
 scene('cirp', 'Cyber Incident Response Program', R + 'cirp.jpg', [
@@ -136,15 +136,15 @@ scene('rmp', 'Risk Management Program', R + 'rmp.jpg', [
     ("The risk room. The Risk Management Program establishes a real risk function: identify, prioritize, and mitigate — and then keep doing it, so leadership sees risk posture as a living picture, not an annual report.", None),
     ("It prioritizes security investments on actual risk instead of fear, supports risk registers, assessments, and remediation tracking, and builds a culture where decisions are risk-informed. It also makes you ready for regulatory reviews and partner due diligence.",
      chips('What the RMP delivers', ['Enterprise risk strategy & oversight', 'Risk register, assessments & treatment tracking', 'Investment prioritized on real risk', 'Ready for regulators and partner due diligence'])),
-    ("It supports ISO 31000, NIST RMF, NIST CSF, and COSO ERM, and like every managed program, it's an annual subscription, in the Retainer or the Deliverables package.",
+    ("It supports ISO 31000, NIST RMF, NIST CSF, and COSO ERM, and like the other governance programs, it's an annual subscription, in the Retainer or the Deliverables package.",
      stats([{'n': 'Annual', 'l': 'subscription'}, {'n': '2 packages', 'l': 'Retainer or Deliverables'}, {'n': 'Continuous', 'l': 'risk monitoring & advisory'}])),
 ], choice=HUB, cam_=cam(0.55, 0.42, 1.0, 0.5, 0.5, 1.1))
 scene('vcp', 'Vendor Compliance Program', R + 'vcp.jpg', [
     ("The third-party risk room. Your risk doesn't stop at your firewall — it lives in every supplier with access to your data. The Vendor Compliance Program manages that exposure continuously.", None),
     ("It aligns vendor practices with your risk tolerance, contractual controls, and regulatory expectations; keeps audit-ready documentation of vendor assurance; and validates the attack surface of high-risk vendors proactively rather than after an incident.",
      chips('What the VCP delivers', ['Vendor profiles, tiers & minimum requirements', 'Contract review & ongoing monitoring', 'Attack-surface posture validation', 'Audit-ready vendor assurance records'])),
-    ("It follows the size of your vendor estate: monitoring is per vendor, tiered by criticality, and the program is an annual subscription, in the Retainer or the Deliverables package.",
-     stats([{'n': 'Per vendor', 'l': 'tiered by criticality'}, {'n': '2 packages', 'l': 'Retainer or Deliverables'}, {'n': 'Continuous', 'l': 'third-party assurance'}])),
+    ("It follows the size of your vendor estate. It's an annual subscription in two packages: the Retainer comes per vendor, tiered by criticality, and Deliverables comes in blocks of up to five vendors. Volume beyond the list prices is scoped on a call.",
+     stats([{'n': 'Sized', 'l': 'by the vendors covered'}, {'n': '2 packages', 'l': 'Retainer or Deliverables'}, {'n': 'Continuous', 'l': 'third-party assurance'}])),
 ], choice=HUB, cam_=cam(0.6, 0.42, 1.0, 0.5, 0.5, 1.1))
 
 # ---------------------------------------------------------------- 5. Engineering bridge
@@ -208,8 +208,8 @@ scene('engage', 'How 3HUE engages', R + 'plan.jpg', [
      chips('Step 2 · Deploy GRC operations', ['GRC system on M365 or your platform', 'Control baseline tailored to your risk', 'Client portal, risk register, vendor profiles', 'Continuous change detection'])),
     ("Step three, security operations: Managed Detection & Response — twenty-four-seven monitoring, advanced threat detection, and continuous incident response across endpoints and cloud workloads — with continuous oversight by the vCISO seat and the GRC team, so incident response never creates a compliance problem.",
      chips('Step 3 · Managed Detection & Response', ['MDR — Complete', 'MXDR Starter', 'MXDR — SIEM Add-on', '24/7 monitoring & continuous incident response'])),
-    ("Pricing follows the same shape. Leadership: the vCISO seat, the Regulated and multi-entity vCISO bundle, or CISO Support. The managed programs, each in the Retainer or the Deliverables package. And Managed Detection & Response. The Client Vision workspace is included in Managed by 3HUE, and the list prices are published on the Pricing page.",
-     chips('Pricing follows the same shape', ['Leadership · vCISO seat, the bundle, or CISO Support', 'Programs · each Retainer or Deliverables', 'Managed Detection & Response', 'Client Vision workspace included in Managed by 3HUE'])),
+    ("Pricing follows the same shape. Leadership: the vCISO seat, the Regulated and multi-entity vCISO bundle, or CISO Support. The four governance programs, each an annual subscription in the Retainer or the Deliverables package, and Security Engineering & Architecture, billed by the hour and scoped on a call. And Managed Detection & Response. The Client Vision workspace is included in Managed by 3HUE, and the list prices are published on the Pricing page.",
+     chips('Pricing follows the same shape', ['Leadership · vCISO seat, the bundle, or CISO Support', 'Governance programs · each Retainer or Deliverables', 'Security Engineering & Architecture · by the hour, scoped on a call', 'Managed Detection & Response', 'Client Vision workspace included in Managed by 3HUE'])),
 ], next='pathway', cam_=cam(0.5, 0.5, 1.0, 0.5, 0.5, 1.1))
 
 # ---------------------------------------------------------------- 9. Pathway & getting started
@@ -232,7 +232,7 @@ scene('start-none', 'Getting started', R + 'hallway-1.jpg', [
 scene('start-partial', 'Getting started', R + 'hallway-3.jpg', [
     ("With a program already in place, there are two easy ways in: the AI & Security Risk Posture Snapshot, for a fresh read on where your program stands, or a fifteen-minute call with Client Success to talk through what you have.",
      chips('Two ways in', ['AI & Security Risk Posture Snapshot (optional)', 'A 15-minute call with Client Success'])),
-    ("From there, you decide which managed programs to switch on, and in which package: Retainer or Deliverables.", None),
+    ("From there, you decide which managed programs to switch on: each governance program in the Retainer or the Deliverables package, and Security Engineering & Architecture by the hour, scoped on a call.", None),
 ], next='close', cam_=cam(0.5, 0.5, 1.0, 0.5, 0.5, 1.1))
 scene('start-urgent', 'Getting started', R + 'hallway-2.jpg', [
     ("When the deadline is real, the first step is the readiness program for your framework — SOC 2, HIPAA, CMMC Level 2, ISO 27001 or 27701, or the EU AI Act — scoped on a call.",
