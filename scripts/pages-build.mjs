@@ -21,3 +21,6 @@ rmSync("_site", { recursive: true, force: true });
 mkdirSync("_site");
 cpSync(".", "_site", { recursive: true, filter: (src) => !skip(src) });
 console.log("site copied to _site/");
+// The consistency check (scripts/check-site.mjs). A failure ends the build with an error, so Pages does not deploy it.
+const { checkSite } = await import("./check-site.mjs");
+if (checkSite("_site").failures) process.exit(1);
