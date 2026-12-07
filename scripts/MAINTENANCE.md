@@ -64,3 +64,28 @@ for example `git grep -n '\$4,950'`) and the knowledge base (section 3).
 They are identical except for the import line (`./pricing-engine.js?v=…` in the browser copy, `./_engine.js` on the server).
 
 Check: `git diff --no-index assets/js/quote-page.js functions/pricing/_quote_page.js` shows only that line.
+
+## 7. The consistency check on every build
+
+`scripts/check-site.mjs` reads the built site and fails where it contradicts the site's own references:
+
+- **Prices:** every dollar figure must be a figure in `CATALOG` (section 1). Only `pricing/rate-card.html` may also state prices
+  that `CATALOG` does not hold. The few figures that are not prices are listed in the script (`NOT_PRICES`), each with its file
+  and the reason; add to that list only figures that are not 3HUE prices.
+- **The Snapshot credit:** a statement on a page, in the knowledge base or in function text fails if it gives the credit other
+  terms than `CATALOG.snapshot.credit`: another period or start date, part of the fee, a credit against something other than
+  Managed by 3HUE, or no credit against Managed.
+- **Links:** an `href`, `src` or `action` that points to a `_redirects` source, or to a page `scripts/pages-build.mjs` leaves out,
+  fails. A link to an `.html` form, to the other trailing-slash form or to a file that does not exist is listed as a warning.
+- **Sitemap:** every entry must be on `https://3hue.net/` and served without a redirect.
+- **Copies:** the rules of sections 1, 2, 4 and 6. The check takes the file names from those sections, so keep them current here.
+
+If it cannot find or read one of its references, it fails.
+
+`scripts/pages-build.mjs` runs it on `_site` after copying. A failure ends the build with an error, so Cloudflare Pages does not
+deploy that push, and the live site stays on its last good deployment. Each finding is one line: the rule, the file and line,
+what was found and what was expected, followed by a count of failures and warnings.
+
+- Run it on a build: `npm run check:site` checks `_site`; `node scripts/check-site.mjs <folder>` checks another folder.
+- Self-test: `npm run check:site:selftest` seeds each kind of contradiction, one at a time, into a copy of `_site`, and confirms
+  that the check fails on each and passes on the unseeded copy.
