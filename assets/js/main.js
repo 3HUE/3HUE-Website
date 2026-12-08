@@ -355,7 +355,6 @@
     segments[1] !== "index.html";
 
   if (main && isDeepPage) {
-    const prefix = "../".repeat(Math.max(segments.length - 1, 1));
     const section = segments[0];
     const sectionLabels = {
       services: "Services",
@@ -375,12 +374,12 @@
     const breadcrumbList = document.createElement("ol");
     const homeItem = document.createElement("li");
     const homeLink = document.createElement("a");
-    homeLink.href = `${prefix}index.html`;
+    homeLink.href = "/";
     homeLink.textContent = "Home";
     homeItem.appendChild(homeLink);
     const sectionItem = document.createElement("li");
     const sectionLink = document.createElement("a");
-    sectionLink.href = `${prefix}${section}/index.html`;
+    sectionLink.href = `/${section}/`;
     sectionLink.textContent = sectionLabel;
     sectionItem.appendChild(sectionLink);
     const currentItem = document.createElement("li");
