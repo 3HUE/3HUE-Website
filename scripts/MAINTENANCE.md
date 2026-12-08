@@ -62,7 +62,9 @@ Client Vision plans, the AI Signals, Capacity+ and AI Signals Scale add-ons, and
 `services/snapshot.html`, `product/client-vision.html`, `services/ai-governance.html` and `services/iso-27001.html` (the
 Snapshot). Find them with `git grep -l '"@type": "Offer"' -- "*.html"`. When a price, a plan or add-on name or the words that
 describe it change on one of these pages, change its block in the same commit: each `price` is a `CATALOG` figure, and each
-`name` and `description` is text that page shows. Managed by 3HUE has no fixed public price, so it has no block.
+`name` and `description` is text that page shows. Managed by 3HUE has no fixed public price, so it has no block. Each
+`provider` is only a reference, `{"@id": "https://3hue.net/#business"}`, to the firm entity other pages describe in full: a
+type or name added there makes Google read a second business, one with no address.
 
 ## 6. The personal pricing page: two copies
 
