@@ -56,6 +56,14 @@ Prices from `CATALOG` are also written as text in pages, for example `pricing.ht
 `functions/api/_kb.js`. A price change touches both engine copies (section 1), every page that shows the price (search for it,
 for example `git grep -n '\$4,950'`) and the knowledge base (section 3).
 
+Six pages also state their fixed public prices as structured data: a `<script type="application/ld+json">` block of `Service`
+and `Offer` entries just before `</head>`, with the price as a plain number (`"price": 4950`). They are `pricing.html` (the
+Client Vision plans, the AI Signals, Capacity+ and AI Signals Scale add-ons, and the Snapshot), `index.html`,
+`services/snapshot.html`, `product/client-vision.html`, `services/ai-governance.html` and `services/iso-27001.html` (the
+Snapshot). Find them with `git grep -l '"@type": "Offer"' -- "*.html"`. When a price, a plan or add-on name or the words that
+describe it change on one of these pages, change its block in the same commit: each `price` is a `CATALOG` figure, and each
+`name` and `description` is text that page shows. Managed by 3HUE has no fixed public price, so it has no block.
+
 ## 6. The personal pricing page: two copies
 
 - `assets/js/quote-page.js`: in the browser, the builder's preview.
